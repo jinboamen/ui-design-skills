@@ -35,6 +35,76 @@ class SampleComposerTests(unittest.TestCase):
         d['package_modules']['pkg']={'count':1}
         return d
 
+    def centered_package(self, x=960, width=960, count=2, qr=True):
+        data = self.single_package() if count == 1 else copy.deepcopy(self.data)
+        data['package_modules']['pkg']['design_rect'] = {
+            'x': x, 'y': 0, 'width': width, 'height': data['height'],
+        }
+        panels = data['foregrounds']
+        if qr:
+            panels.append({**self.two, 'role': 'package.qr-background',
+                           'module_id': 'pkg', 'rect': [0, 10, 20, 40]})
+        total_width = 20 + 40 * (len(panels) - 1)
+        start = x + (width - total_width) // 2
+        for index, item in enumerate(panels):
+            item['rect'][0] = start + 40 * index
+        return data
+
+    def test_package_group_centers_in_each_supported_slot(self):
+        for x, width, count, qr in ((960, 960, 2, True), (0, 960, 1, True), (0, 1920, 2, False)):
+            with self.subTest(x=x, width=width, count=count, qr=qr):
+                compose(self.root, self.centered_package(x, width, count, qr))
+
+    def test_inline_qr_shifts_visible_group_and_must_share_its_module(self):
+        data = self.centered_package(qr=False)
+        panel = {**self.two, 'role': 'package.qr-background',
+                 'module_id': 'pkg', 'rect': [1490, 10, 20, 40]}
+        data['foregrounds'].append(panel)
+        with self.assertRaisesRegex(ValueError, 'group is off center by [+]20.0px'):
+            compose(self.root, data)
+        panel['module_id'] = 'other'
+        with self.assertRaisesRegex(ValueError, 'QR panel must belong'):
+            compose(self.root, data)
+
+    def test_package_center_uses_visible_panel_edges(self):
+        data = self.centered_package(count=1, qr=False)
+        image = Image.new('RGBA', (20, 40), (0, 0, 0, 0))
+        image.paste('white', (4, 0, 20, 40))
+        path = self.root / 'inset.png'
+        image.save(path)
+        item = data['foregrounds'][0]
+        item.update(file=path.name, sha256=digest(path))
+        with self.assertRaisesRegex(ValueError, 'group is off center by [+]2.0px'):
+            compose(self.root, data)
+        item['rect'][0] -= 2
+        compose(self.root, data)
+
+    def test_linked_package_title_shares_the_content_axis(self):
+        data = self.centered_package()
+        title = {**self.asset('package-title.png', (80, 20), 'white'),
+                 'role': 'module.title', 'title_group': 'package', 'module_id': 'pkg',
+                 'typography': {'style_id': 'fixture', 'source_font_size_px': 16},
+                 'rect': [1404, 60, 80, 20]}
+        data['foregrounds'].append(title)
+        data['title_groups'] = {'package': {'count': 1, 'title_consistency': {
+            'status': 'pass', 'observation': 'Synthetic title fixture',
+        }}}
+        with self.assertRaisesRegex(ValueError, 'title must align'):
+            compose(self.root, data)
+        title['rect'][0] = 1400
+        compose(self.root, data)
+
+    def test_measured_inset_area_has_its_own_center(self):
+        data = self.centered_package(qr=False)
+        config = data['package_modules']['pkg']
+        config['content_rect'] = {'x': 960, 'y': 0, 'width': 920, 'height': 200}
+        for item in data['foregrounds']:
+            item['rect'][0] -= 20
+        with self.assertRaisesRegex(ValueError, 'verified layout source'):
+            compose(self.root, data)
+        config['content_rect_source'] = 'Synthetic layout fixture with a right inset'
+        compose(self.root, data)
+
     def test_single_ordinary_without_state_review_and_qr(self):
         d=self.single_package()
         d['foregrounds'].append({**self.two,'role':'package.qr-background','module_id':'pkg','rect':[1240,10,20,40]})

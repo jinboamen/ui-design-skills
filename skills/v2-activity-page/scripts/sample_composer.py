@@ -9,6 +9,9 @@ import json
 import math
 from pathlib import Path
 from PIL import Image
+from layout_contract import rect as layout_rect
+
+PACKAGE_CARD_ROLES = {'package.card', 'package.card-selected'}
 
 ROLES = {'module.title', 'package.card', 'package.card-selected',
          'package.button', 'package.qr-background', 'blind.art',
@@ -187,7 +190,7 @@ def validate_task_geometry(manifest, prepared):
 
 def validate_package_button_spacing(prepared):
     cards = {(item.get('module_id'), item.get('id')): item
-             for item, _ in prepared if item['role'] in {'package.card', 'package.card-selected'}}
+             for item, _ in prepared if item['role'] in PACKAGE_CARD_ROLES}
     used = set()
     for button, _ in prepared:
         if button['role'] != 'package.button':
@@ -209,6 +212,60 @@ def validate_package_button_spacing(prepared):
         if not (cx+sx <= bx and cy+sy <= by and bx+bw <= cx+sx+sw and by+bh <= cy+sy+sh):
             raise ValueError('Package button exceeds its interior safe region')
         review_pass(button.get('review', {}), 'edge_clearance')
+
+
+def package_visible_bounds(item, image):
+    alpha = image.getchannel('A')
+    bounds = alpha.point(lambda value: 255 if value >= 128 else 0).getbbox() or alpha.getbbox()
+    if bounds is None:
+        raise ValueError('Package layout requires visible card and QR panels')
+    x, _, width, _ = item['rect']
+    return x + bounds[0] * width / image.width, x + bounds[2] * width / image.width
+
+
+def validate_package_alignment(module, config, group, prepared, row_ends):
+    if 'design_rect' not in config:
+        # Legacy manifests can still render. Candidate review requires the verified slot.
+        return
+    x, y, width, height = layout_rect(config['design_rect'])
+    if (x, width) not in {(0, 1920), (0, 960), (960, 960)} or row_ends.get(y) != y + height:
+        raise ValueError(f'Package {module} design_rect must match an actual full or half row slot')
+
+    content_x, content_width = x, width
+    if 'content_rect' in config:
+        source = config.get('content_rect_source')
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError(f'Package {module} custom content_rect requires its verified layout source')
+        content_x, content_y, content_width, content_height = layout_rect(config['content_rect'])
+        if (not x <= content_x < content_x + content_width <= x + width
+                or not y <= content_y < content_y + content_height <= y + height):
+            raise ValueError(f'Package {module} content_rect must be inside its slot')
+
+    qr_panels = [(item, image) for item, image in prepared
+                 if item['role'] == 'package.qr-background' and item.get('module_id') == module]
+    panels = group + qr_panels
+    for item, _ in panels:
+        px, py, pw, ph = item['rect']
+        if not (x <= px and px + pw <= x + width and y <= py and py + ph <= y + height):
+            raise ValueError(f'Package {module} card or QR panel falls outside its layout slot')
+
+    bounds = [package_visible_bounds(item, image) for item, image in panels]
+    left = min(bound[0] for bound in bounds)
+    right = max(bound[1] for bound in bounds)
+    axis = content_x + content_width / 2
+    if left < content_x or right > content_x + content_width:
+        raise ValueError(f'Package {module} visible group falls outside its content area')
+    offset = (left + right) / 2 - axis
+    if abs(offset) > 1:
+        raise ValueError(f'Package {module} card and QR group is off center by {offset:+.1f}px at 1920')
+
+    for item, _ in prepared:
+        if item['role'] != 'module.title' or item.get('module_id') != module:
+            continue
+        tx, ty, tw, th = item['rect']
+        if (not content_x <= tx < tx + tw <= content_x + content_width
+                or not y <= ty < ty + th <= y + height or abs(tx + tw / 2 - axis) > 1):
+            raise ValueError(f'Package {module} title must align with its content center')
 
 
 def compose(root, manifest):
@@ -253,7 +310,7 @@ def compose(root, manifest):
             if not isinstance(group, str) or not group or not style or type(size) is not int or size <= 0:
                 raise ValueError('Title requires group, typography style and source font size')
             title_groups.setdefault(group, []).append((style, size * rect[3] / image.height))
-        if role in {'package.card', 'package.card-selected'}:
+        if role in PACKAGE_CARD_ROLES:
             module = item.get('module_id')
             ident = item.get('id')
             if not module or not ident:
@@ -300,8 +357,14 @@ def compose(root, manifest):
     configs = manifest.get('package_modules', {})
     if set(configs) != set(package_groups):
         raise ValueError('Package modules and visible cards must match')
+    if any(item['role'] == 'package.qr-background' and item.get('module_id') not in configs
+           for item, _ in prepared):
+        raise ValueError('Package QR panel must belong to its package module')
+    row_starts = [row['y'] for row in manifest['rows']]
+    row_ends = dict(zip(row_starts, row_starts[1:] + [height]))
     for module, group in package_groups.items():
         config = configs[module]
+        validate_package_alignment(module, config, group, prepared, row_ends)
         ids = [item['id'] for item, _ in group]
         if len(ids) != len(set(ids)) or config.get('count') != len(group):
             raise ValueError('Package count/ids do not match visible cards')
