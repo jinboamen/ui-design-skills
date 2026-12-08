@@ -137,6 +137,11 @@ class CandidateColorReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'verified design_rect'):
             check_review(self.manifest, self.preview, self.review)
 
+    def test_color_coherence_and_kv_fit_do_not_replace_palette_execution(self):
+        self.review.pop('palette_execution')
+        with self.assertRaisesRegex(ValueError, 'palette_execution'):
+            check_review(self.manifest, self.preview, self.review)
+
     def test_complete_review_binds_exact_output(self):
         result=check_review(self.manifest,self.preview,self.review)
         self.assertEqual(result['preview_sha256'],digest(self.preview))

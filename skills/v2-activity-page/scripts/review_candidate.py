@@ -8,7 +8,9 @@ import json
 from pathlib import Path
 from sample_composer import ROLES, digest
 
-COLOR_CHECKS = ('palette_coherence', 'visual_variety', 'functional_distribution', 'kv_relationship')
+COLOR_CHECKS = (
+    'palette_coherence', 'visual_variety', 'functional_distribution', 'kv_relationship', 'palette_execution',
+)
 CARD_SURFACE_ROLES = {
     'package.card', 'package.card-selected', 'blind.prize-card', 'marquee.item',
     'task.card', 'gift.card', 'flip.card', 'points.card',
