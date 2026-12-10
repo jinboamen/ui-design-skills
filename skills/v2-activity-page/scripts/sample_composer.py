@@ -8,7 +8,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 from layout_contract import rect as layout_rect
 
 PACKAGE_CARD_ROLES = {'package.card', 'package.card-selected'}
@@ -128,6 +128,57 @@ def validate_blind_placement(item, image, rows, page_height):
               y - row['y'] + source[1] * h / image.height]
     if any(abs(a - b) > 1 for a, b in zip(mapped, target)):
         raise ValueError('Blind contact does not align with the registered environment')
+    # Verify source_contact actually touches visible blind box body (within 4px tolerance).
+    alpha = image.getchannel('A')
+    sx, sy = int(round(source[0])), int(round(source[1]))
+    x0, y0 = max(0, sx - 4), max(0, sy - 4)
+    x1, y1 = min(image.width, sx + 5), min(image.height, sy + 5)
+    if alpha.crop((x0, y0, x1, y1)).getextrema()[1] < 20:
+        raise ValueError('Blind source_contact must lie on the visible box bottom, not empty transparency')
+
+
+def render_blind_check(preview, background, manifest):
+    """Build a 1:1 side-by-side closeup (left: bare ground + contact crosshair, right: final composite)."""
+    blinds = [item for item in manifest.get('foregrounds', []) if item.get('role') == 'blind.art']
+    if not blinds:
+        return None
+    rows = manifest.get('rows', [])
+    strips = []
+    for item in blinds:
+        x, y, w, h = item['rect']
+        placement = item['environment_placement']
+        row_y = rows[placement['row_index']]['y']
+        cx, cy = placement['row_contact'][0], row_y + placement['row_contact'][1]
+        # Crop generous neighborhood covering box, pedestal and draw button below.
+        bx0 = max(0, x - 160)
+        by0 = max(0, y - 80)
+        bx1 = min(preview.width, x + w + 160)
+        by1 = min(preview.height, y + h + 200)
+        cw, ch = bx1 - bx0, by1 - by0
+        left = background.crop((bx0, by0, bx1, by1)).copy()
+        right = preview.crop((bx0, by0, bx1, by1)).copy()
+        ld = ImageDraw.Draw(left)
+        rd = ImageDraw.Draw(right)
+        lx, ly = cx - bx0, cy - by0
+        # Draw box footprint rect and contact crosshair on bare background to expose pedestal offset.
+        ld.rectangle([x - bx0, y - by0, x + w - bx0, y + h - by0], outline=(255, 220, 40, 220), width=2)
+        for draw in (ld, rd):
+            draw.line([(lx - 18, ly), (lx + 18, ly)], fill=(255, 60, 60, 240), width=2)
+            draw.line([(lx, ly - 18), (lx, ly + 18)], fill=(255, 60, 60, 240), width=2)
+            draw.ellipse([lx - 5, ly - 5, lx + 5, ly + 5], outline=(255, 60, 60, 240), width=2)
+        gap = 12
+        panel = Image.new('RGBA', (cw * 2 + gap, ch), (20, 24, 28, 255))
+        panel.paste(left, (0, 0))
+        panel.paste(right, (cw + gap, 0))
+        strips.append(panel)
+    total_w = max(s.width for s in strips)
+    total_h = sum(s.height for s in strips) + 12 * (len(strips) - 1)
+    sheet = Image.new('RGBA', (total_w, total_h), (20, 24, 28, 255))
+    cur_y = 0
+    for s in strips:
+        sheet.paste(s, (0, cur_y))
+        cur_y += s.height + 12
+    return sheet
 
 
 def validate_task_geometry(manifest, prepared):
@@ -418,18 +469,27 @@ def main():
     # Complete all checks before writing; never overwrite a source.
     source_paths = [(args.manifest.resolve().parent / item['file']).resolve()
                     for item in config['rows'] + config.get('foregrounds', [])]
+    blind_check = render_blind_check(preview, background, config)
+    blind_check_path = out.with_name(out.stem + '-blind-check.png')
     outputs = [out, out.with_name(out.stem+'-background-check.png'), out.with_suffix('.composition.json')]
+    if blind_check is not None:
+        outputs.append(blind_check_path)
     if any(p in source_paths or p == args.manifest.resolve() for p in outputs):
         raise ValueError('Output cannot overwrite source/manifest')
     out.parent.mkdir(parents=True, exist_ok=True)
     preview.save(outputs[0])
     background.save(outputs[1])
-    outputs[2].write_text(json.dumps({
+    record = {
         'manifest_sha256': digest(args.manifest), 'output_sha256': digest(out),
         'background_check_sha256': digest(outputs[1]),
         'mechanical_check': 'pass', 'final_visual_review': 'pending',
         'note': 'Inspect actual preview before presenting; mechanical pass is not art approval.'
-    }, ensure_ascii=False, indent=2), encoding='utf-8')
+    }
+    if blind_check is not None:
+        blind_check.save(blind_check_path)
+        record['blind_check_file'] = blind_check_path.name
+        record['blind_check_sha256'] = digest(blind_check_path)
+    outputs[2].write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')
     print(str(out))
 
 

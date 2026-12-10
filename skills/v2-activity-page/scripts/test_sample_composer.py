@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image
-from sample_composer import compose, digest, compose_background, transition_template
+from sample_composer import compose, digest, compose_background, transition_template, render_blind_check
 
 
 class SampleComposerTests(unittest.TestCase):
@@ -406,6 +406,21 @@ class SampleComposerTests(unittest.TestCase):
         item=self.blind_item();del item['environment_placement']
         self.data['foregrounds'].append(item)
         with self.assertRaisesRegex(ValueError,'registered row_index'):compose(self.root,self.data)
+
+    def test_blind_source_contact_in_empty_transparency_rejected(self):
+        item=self.blind_item()
+        item['environment_placement']['source_contact']=[2,2]
+        item['environment_placement']['row_contact']=[402,82]
+        self.data['foregrounds'].append(item)
+        with self.assertRaisesRegex(ValueError,'visible box bottom'):compose(self.root,self.data)
+
+    def test_blind_check_closeup_generated(self):
+        self.data['foregrounds'].append(self.blind_item())
+        preview,bg=compose(self.root,self.data)
+        sheet=render_blind_check(preview,bg,self.data)
+        self.assertIsNotNone(sheet)
+        self.assertGreater(sheet.width, 100)
+        self.assertGreater(sheet.height, 40)
 
 
     def package_button_fixture(self):
