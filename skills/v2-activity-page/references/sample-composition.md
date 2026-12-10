@@ -12,7 +12,7 @@ python <全局技能目录>/scripts/sample_composer.py <本套sample-composition
 
 只需rows与width／height已填好；前景可以尚未制作。脚本验证背景来源与原生整行尺寸，原像素组合整页背景，不缩放、不修图、不贴KV；输出组合图和`.transitions.pending.json`，所有视觉状态均为pending。实际查看该图的整页明暗关系与每条横向交界左、中、右，按[上下环境与明暗接续](design-quality.md#上下背景的环境与明暗接续)判断，不能从独立素材或轮次名称推断通过。
 
-将生成的vertical_transitions模板合入该套manifest，逐项填写实际观察：每对相邻行包含upper_row／lower_row零基索引、upper_sha256／lower_sha256及review，review的left、center、right、overall_tone各含status与observation。先按本轮background_mode判断：segmented的left／center／right分别记录上下章节是否清楚，continuous分别记录空间是否连续；每项同时检查明暗协调，overall_tone再看整页关系和下方大面积基调。任何一处模式不符或明暗跳变均填写revise并仅返修该下方；无问题才写pass。检查覆盖所有实际相邻行，不限默认四模块。明显分区仅右侧成立、左侧或中间道路／地面／色面无意贯通，同样不通过；有意章节边界不当作技术接缝抹平，同行左右仍须连续。上方深暗、下方突然通亮，整片变亮、边缘亮带突起均不得因“明显分区”或背景单独漂亮通过；具体用户明确指定该色彩章节的，按其实际要求判断并如实记录，不能从推荐选项推定授权。
+将生成的vertical_transitions模板合入该套manifest，逐项填写实际观察：每对相邻行包含upper_row／lower_row零基索引、upper_sha256／lower_sha256及review，review的left、center、right、overall_tone各含status与observation。先按本轮background_mode判断：segmented的left／center／right分别记录上下章节是否清楚，continuous分别记录空间是否连续；每项同时检查明暗协调，overall_tone再看整页关系和下方大面积基调。任何一处模式不符或明暗跳变均填写revise并仅返修该下方；无问题才写pass。检查覆盖所有实际相邻行，不限默认四模块。明显分区仅右侧成立、左侧或中间道路／地面／色面无意贯通，同样不通过；有意章节边界不当作技术接缝抹平，同行左右仍须连续。上方深暗、下方突然通亮，整片变亮、边缘亮带突起均不得因“明显分区”或背景单独漂亮通过；具体用户明确指定该色彩章节的，按其实际要求判断并如实记录，不能从推荐选项推定授权。**此外，若上行首图底部出现未延展铺满的纯黑空带／黑沟，或上下行交界处出现厚重突兀的立体金属横梁／宽隔离带（甚至侵占下行顶部标题安全区），对应left／center／right同样必须记revise并修源重检，不得放行。**
 
 选用[异形分区](design-quality.md#上下画面共用异形边界)时，在同一张背景预检查图上检查本套轮廓的端点与各处形状变化。上图色面和纹理应铺到实际轮廓，下图贴同一边界且章节清楚。上图平直截断后靠黑带硬接、两段之间露空或有重复边缘时，对应left／center／right记revise，修源后重新查看实际组合。
 
@@ -149,10 +149,10 @@ python <技能目录>/scripts/sample_composer.py <配置文件绝对路径> --ou
 {
   "manifest_sha256":"当前sample-composition.json的真实哈希",
   "preview_sha256":"当前完整样张PNG的真实哈希",
-  "palette_coherence":{"status":"pending","observation":"卡面、边框、操作与背景是否相容，有无为了异色而加入的孤立色块"},
+  "palette_coherence":{"status":"pending","observation":"卡面、边框、操作与背景是否相容，深色背景及卡片中性面色温是否与原KV暗部一致（暖黑KV无冷蓝灰／石板蓝，冷黑KV无违和暖褐灰），有无孤立色块"},
   "visual_variety":{"status":"pending","observation":"主面、明暗、饱和度、面积及材质有哪些有效变化，有无整套同重量的单调"},
   "functional_distribution":{"status":"pending","observation":"色面面积、同类复用、按钮与卡面及状态如何分工"},
-  "kv_relationship":{"status":"pending","observation":"恢复原KV后，实际功能区的冷暖、饱和度、颜色面积和功能主次是否相容"},
+  "kv_relationship":{"status":"pending","observation":"恢复原KV后，实际功能区底景与中性卡面的冷暖色温、饱和度、颜色面积和功能主次是否与原KV相容"},
   "palette_execution":{"status":"pending","observation":"本套试色的色面分工、实际发送的原KV／卡面／配色输入，以及回填中各色面积与作用是否落实"},
   "card_surface_visibility": {
     "package.card":{"status":"pending","observation":"隐藏文字、按钮和亮边后，记录套餐卡主面的中央及两端与本卡位底景的明暗区别"},
