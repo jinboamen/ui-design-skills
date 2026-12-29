@@ -1,0 +1,156 @@
+{
+  "ai-figma-design-workflow": {
+    "title": "AI → Figma 设计交付",
+    "category": "UI 与网页设计",
+    "input": "需求 / 原型 / 参考图",
+    "output": "可编辑组件化 Figma 稿",
+    "desc": "将需求、原型或已有设计转化为可编辑的最终 Figma 设计稿，涵盖联网设计研究、视觉样张确认、组件复用与自动布局验收。",
+    "deps": "Figma MCP + 全局规范同步脚本（sync-global-rules.ps1）",
+    "promptExample": "使用 $ai-figma-design-workflow，把这份需求原型整理成可编辑的 Figma 最终设计稿，先给样张再做组件与自动布局。",
+    "tip": "安装后可运行附带的 sync-global-rules.ps1，一键同步五项全局 Figma 制作规范。",
+    "brief": "将需求或原型转为可编辑的 Figma 设计稿，支持组件复用与自动布局。"
+  },
+  "figma-precision-delivery": {
+    "title": "Figma 精准还原交付",
+    "category": "交付与走查验收",
+    "input": "Figma 节点 + 目标项目",
+    "output": "前端实现 + 视觉验收报告",
+    "desc": "将 Figma 设计稿精准还原为前端，或只读诊断还原偏差，保留原生切图、组件继承、交互动效与透明素材准入校验。",
+    "deps": "Figma MCP + Python（transparent_asset_gate.py）",
+    "promptExample": "使用 $figma-precision-delivery，将这个 Figma 页面节点精准还原到当前前端项目并完成视觉与交互验收。",
+    "tip": "同时适用于从零还原页面，以及只读排查已有页面的视觉偏差。",
+    "brief": "将 Figma 设计稿还原为前端页面，核对视觉偏差、组件继承和交互动效。"
+  },
+  "v1-activity-page": {
+    "title": "V1 活动页制作",
+    "category": "运营活动页",
+    "input": "活动 KV + 业务配置",
+    "output": "三套样张 → 1920px 分层素材",
+    "desc": "从一张主视觉 KV 扩展成完整 1920px 静态活动页，先给三套背景配轻量前景样张，选定后精修一套正式分层 PNG 与独立装饰。",
+    "deps": "生图能力 + Python 3.10+ / Pillow",
+    "promptExample": "使用 $v1-activity-page，根据这张 KV 制作活动页，保留默认套餐、盲盒抽奖和任务模块，先给三套样张。",
+    "tip": "支持套餐售卖、盲盒或跑马灯抽奖、抽奖任务与活动规则模块。",
+    "brief": "从一张主视觉延展出 1920px 活动页，先看三套样张，选定后交付分层 PNG。"
+  },
+  "v2-activity-page": {
+    "title": "V2 活动生成技能",
+    "category": "运营活动页",
+    "input": "活动 KV + 现有后台配置",
+    "output": "2× 高清独立素材 + 整页预览",
+    "desc": "按现有活动后台配置制作 PC 运营活动页素材，支持单列、双列及逐行混排，保护原 KV，统一 2 倍高清导出。",
+    "deps": "生图能力 + Python / 18 个布局与质检脚本",
+    "promptExample": "使用 $v2-activity-page，按这张 KV 和后台模块顺序生成三套 1920px 样张，选定后交付 2× 高清素材。",
+    "tip": "保护原 KV 画作不被重绘，按 1920px 基准等比适配并统一 2× 导出。",
+    "brief": "按活动配置生成单列、双列或混排页面，保留主视觉，导出 2 倍高清素材。"
+  },
+  "brand-mascot-design": {
+    "title": "原创品牌 IP 设计",
+    "category": "图标与视觉资产",
+    "input": "品牌 / 概念 / 实物需求",
+    "output": "角色造型 + 表情动作 / 3D 稿",
+    "desc": "创建或评审原创卡通 IP、品牌吉祥物和系列角色，按需推导造型、二维标准像、表情动作、三维风格稿与材质样张。",
+    "deps": "生图能力（无需本地脚本）",
+    "promptExample": "使用 $brand-mascot-design，为我们的品牌设计 3 个差异化的原创吉祥物造型提案。",
+    "tip": "支持单角色从零设计、系列延展、换装及三维材质转译。",
+    "brief": "从品牌概念出发设计原创吉祥物，延展出表情、动作和三维材质样张。"
+  },
+  "photoshop-native-psd": {
+    "title": "Photoshop 原生分层 PSD",
+    "category": "工具与文件处理",
+    "input": "本地 PSD 文档 + 修改/多语言要求",
+    "output": "保留可编辑文字与图层的 PSD",
+    "desc": "在 Windows 下通过原生 ExtendScript JSX 读取或编辑分层 PSD 文档，支持多语言文案替换、字形排版复查与可视化导出。",
+    "deps": "Windows + Adobe Photoshop",
+    "promptExample": "使用 $photoshop-native-psd，检查当前打开的 PSD 文字图层并按对照表生成多语言可编辑分层版本。",
+    "tip": "默认在副本上编辑，完整保留可编辑文字层、蒙版与图层样式。",
+    "brief": "直接编辑 Photoshop 分层文档，替换多语言文案并检查文字排版。"
+  },
+  "desktop-tool-modal": {
+    "title": "桌面工具弹窗设计",
+    "category": "UI 与网页设计",
+    "input": "工具功能与配置项需求",
+    "output": "Figma 深色桌面工具弹窗 (718px)",
+    "desc": "面向 PC 工具箱、游戏/影音助手的深色桌面弹窗规范，在 Figma 中按 1920×1080 画板组织标题、配置区、操作区与控件状态。",
+    "deps": "Figma MCP · 内置 header.svg 素材",
+    "promptExample": "使用 $desktop-tool-modal，在 Figma 里设计一个深色 PC 音频降噪设置弹窗，包含左侧配置与右侧操作区。",
+    "tip": "内置深色桌面弹窗规范与 header.svg 预设素材，开箱即用。",
+    "brief": "在 Figma 中设计深色桌面工具弹窗，组织配置项、操作区和控件状态。"
+  },
+  "landing-page-design-kit": {
+    "title": "营销网站与对比页排版",
+    "category": "UI 与网页设计",
+    "input": "营销文案 / 竞品原型",
+    "output": "Figma 或 Pencil 营销桌面页",
+    "desc": "根据需求和原型在 Figma 或 Pencil 中制作营销官网、专题页和对比页，内置页面模式、内容风格与排版硬规则。",
+    "deps": "Figma MCP 或 Pencil",
+    "promptExample": "使用 $landing-page-design-kit，把这份产品介绍文档做成高转化率的营销对比落地页。",
+    "tip": "默认输出至 Figma，也可按需指定 Pencil。",
+    "brief": "将营销文案和原型排成官网或对比页，支持在 Figma 或 Pencil 中编辑。"
+  },
+  "responsive-web-layout": {
+    "title": "文档转双端响应式网页",
+    "category": "UI 与网页设计",
+    "input": "需求文档 + 组件库",
+    "output": "1440px 桌面 + 375px 移动双端稿",
+    "desc": "将文档转成桌面与移动两套网页设计稿，强制复用组件、绑定语义变量、忠实原始文案并做双轮响应式走查。",
+    "deps": "Figma MCP + 目标设计系统变量库",
+    "promptExample": "使用 $responsive-web-layout，基于这份 PRD 在 Figma 同时产出 1440px PC 端和 375px 移动端两套页面。",
+    "tip": "默认同步产出 1440px PC 与 375px 移动端两套页面，严格忠实文档原文案。",
+    "brief": "将需求文档转为桌面和移动端网页，复用组件并检查不同屏宽下的布局。"
+  },
+  "round-feature-icon": {
+    "title": "圆形功能入口图标",
+    "category": "图标与视觉资产",
+    "input": "功能关键词",
+    "output": "240×240 PNG 入口图标",
+    "desc": "根据关键词制作一枚 240×240 PNG 功能入口图标，强制使用固定深色微光圆形底图并用脚本合成去黑边前景。",
+    "deps": "生图能力 + Python（finalize_icon.py）· 内置底图",
+    "promptExample": "使用 $round-feature-icon，为「实时翻译」功能生成一枚 240×240 圆形入口图标。",
+    "tip": "包内自带标准深色微光圆形底图和去黑边合成脚本。",
+    "brief": "根据功能关键词设计圆形入口图标，处理前景黑边，导出 240×240 PNG。"
+  },
+  "dual-style-tool-icons": {
+    "title": "双风格工具图标（Color & Frost）",
+    "category": "图标与视觉资产",
+    "input": "工具功能描述",
+    "output": "3 套方案（3 SVG + 6 PNG）",
+    "desc": "为同一工具离线生成 Color 与 Frost 两种风格的三套视觉隐喻图标方案，自带 33 个离线模板素材库与合成校验脚本。",
+    "deps": "生图能力 + Python 离线合成脚本 · 内置 33 套模板",
+    "promptExample": "使用 $dual-style-tool-icons，为「一键修复画质」工具制作三套 Color 与 Frost 双风格图标方案。",
+    "tip": "自带完整离线模板库，无需连 Figma 即可本地合成 Color 与 Frost 两套风格。",
+    "brief": "为同一工具设计三套图标方案，每套均提供彩色和磨砂两种风格。"
+  },
+  "guided-voice-avatar": {
+    "title": "问答式声音头像",
+    "category": "图标与视觉资产",
+    "input": "三轮中文问答（形象/参考/配色）",
+    "output": "3 张 256×256 PNG 波普贴纸风方图",
+    "desc": "通过三轮中文引导问答确定声音角色或音效主体与配色，自动区分人像/音效/物品构图并合成到标准渐变背景。",
+    "deps": "生图能力 + Node.js（compose_on_gradient.js）",
+    "promptExample": "使用 $guided-voice-avatar，帮我一步步确定一个「元气游戏主播」声音头像方案。",
+    "tip": "适合需求尚未明确时，通过三轮问答细化主体形象与配色。",
+    "brief": "用三轮问答确定声音角色和配色，生成三张波普贴纸风格的方形头像。"
+  },
+  "instant-voice-avatar": {
+    "title": "快捷声音头像",
+    "category": "图标与视觉资产",
+    "input": "一句话简短描述",
+    "output": "直接生成 3 张 256×256 方图",
+    "desc": "跳过分轮问答，根据一句话关键词直接批量生成三张同风格二维波普贴纸风声音头像或音效图标。",
+    "deps": "生图能力 + Node.js（compose_on_gradient.js）",
+    "promptExample": "使用 $instant-voice-avatar，一句话直接生成三张「赛博机械猫」声音头像。",
+    "tip": "跳过多轮确认，适合批量快速出图。",
+    "brief": "用一句话描述声音角色或音效，直接生成三张同风格方形头像。"
+  },
+  "mobile-ui-review": {
+    "title": "移动端真机 UI 验收",
+    "category": "交付与走查验收",
+    "input": "设计稿 + Android / iOS 真机",
+    "output": "脱敏本地验收报告 + 表格同步",
+    "desc": "区分初验与复测流程，对照设计稿检查 Android/iOS 真机界面、去重登记问题，并支持按授权将复测状态同步至表格。",
+    "deps": "真机调试环境 + 表格同步（按授权可选）",
+    "promptExample": "使用 $mobile-ui-review，对本次开发的 Android 与 iOS 已处理问题进行真机复测并更新验收记录。",
+    "tip": "内置隐私遮盖保护，复测前自动筛选开发已处理项，防止误改表格。",
+    "brief": "对照设计稿检查安卓和 iOS 真机界面，记录问题、复测并生成验收报告。"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ui-design-skills-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "preview": "node site/preview.mjs",
+    "test": "node --test site/test/*.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "jpeg-js": "0.4.4",
+    "marked": "16.4.2",
+    "pngjs": "7.0.0",
+    "yaml": "2.9.1"
+  }
+}

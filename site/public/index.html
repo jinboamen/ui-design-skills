@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<script>
+  try {
+    if (localStorage.getItem('ui-design-skills.theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark'
+    }
+  } catch {}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Design Skills</title>
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./site.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="desktop">
+  <aside aria-label="侧边快捷栏">
+    <div class="brandbar"><a class="brand" href="#/" aria-label="UI Design Skills"></a><button id="fold" aria-label="收起侧边快捷栏" title="收起侧边快捷栏"></button></div>
+    <div class="rail"><section><h2>技能分类</h2><nav id="categories"></nav></section><section><h2>按贡献者</h2><nav id="authors"></nav></section></div>
+    <footer><a id="help" href="#/guide" title="安装与使用指南"></a><a id="github" href="https://github.com/jinboamen/ui-design-skills" rel="noopener" target="_blank" title="GitHub 源仓库"></a></footer>
+  </aside>
+  <main>
+    <header>
+      <div class="toolbar">
+        <label class="search"><span id="mag"></span><input type="search" id="query" placeholder="搜索技能名称、场景或贡献者" aria-label="搜索技能名称、场景或贡献者" autocomplete="off"></label>
+        <button class="mode" data-mode></button><a href="#/guide" class="btn how"></a>
+      </div>
+    </header>
+    <div id="stage"></div>
+  </main>
+</div>
+<section id="mobile"></section>
+<template id="guide"><article class="guide"><div>
+              <h2>3 步把 Skill 装进你的桌面 AI 工具</h2>
+              <p>无需懂代码、无需注册账号，挑中需要的单个 Skill 按需安装即可。</p>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <strong>侧边栏快速挑选 Skill</strong>
+                <p>通过左侧快捷栏按分类或贡献者一键切换，点开卡片先看效果预览、适用场景与依赖工具。</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <strong>复制安装指令，或下载 ZIP</strong>
+                <p>点「复制安装指令」粘贴给你的 AI（Claude Code / Codex / Cursor / Antigravity 等）自动装好，也可以下载 ZIP 手动解压。</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">3</div>
+                <strong>开启新对话直接调用</strong>
+                <p>安装完成后，复制详情页里的「调用口令示例」，附上需求、KV 或 Figma 链接即可开始使用。</p>
+              </div>
+            </div>
+
+            <div>
+              <h2>常见问题</h2>
+              <div class="faq-list">
+                <div class="faq-item">
+                  <strong>需要把所有 Skill 都装上吗？</strong>
+                  <p>不需要，建议按需安装。装太多用不到的 Skill 会额外占用 AI 上下文，也容易让相似技能触发混淆。</p>
+                </div>
+                <div class="faq-item">
+                  <strong>下载 ZIP 后放到哪里？</strong>
+                  <p>解压后把整个 Skill 文件夹（保留 SKILL.md、references、scripts、assets）放进所用 AI 工具的全局 skills 目录，重启对话即可生效。</p>
+                </div>
+                <div class="faq-item">
+                  <strong>我想分享或改进一个 Skill 怎么办？</strong>
+                  <p>从左下角进入 GitHub 源仓库，Fork 后新增或修改 Skill 文件夹，附上 SKILL.md 和所需资源，再提交 Pull Request 说明用途和验证方式。</p>
+                </div>
+              </div>
+            </div></article></template>
+<div role="status" id="toast" aria-live="polite"></div>
+</body>
+</html>

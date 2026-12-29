@@ -14,3 +14,8 @@ venv/
 Thumbs.db
 desktop.ini
 *.log
+
+# Static site
+/node_modules/
+/dist/
+/.local-qa/
