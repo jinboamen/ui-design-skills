@@ -1,29 +1,29 @@
 ---
 name: photoshop-native-psd
-description: Read or edit layered PSD documents in Windows Adobe Photoshop using native Photoshop JSX scripting, including editable text, layers and localized copies. Use when the user asks to inspect or modify a Photoshop document or PSD. 
+description: "用户要求检查或修改 Photoshop 文档或 PSD 时，在 Windows 版 Adobe Photoshop 中使用原生 JSX 脚本读取或编辑分层 PSD，处理可编辑文字、图层和本地化副本。"
 ---
 
-# Photoshop native PSD workflow
+# Photoshop 原生 PSD 工作流程
 
-Prefer an available purpose-built Photoshop integration. On this Windows machine, when direct app control is unavailable or structured layer editing is needed, use Photoshop's native ExtendScript JSX. This route was verified against Photoshop 2026 and an already-open document; it is independent of mouse automation and can work when the computer-use kernel fails.
+优先使用可用的 Photoshop 专用集成工具。在这台 Windows 电脑上，若无法直接控制应用，或需要按图层结构进行编辑，则使用 Photoshop 原生的 ExtendScript JSX。此方式已在 Photoshop 2026 中用已打开的文档验证过，无须依赖鼠标自动化，在计算机操作工具（computer-use）的内核失效时仍可能正常工作。
 
-1. Identify the intended document from live Photoshop state, not an old screenshot. Write a read-only JSX probe in a writable working folder. Include `#target photoshop`, write UTF-8 status to a unique file, and report `app.documents.length`, document names and relevant layers. Avoid dialogs. Inspect live results before changing anything.
-2. Run the script using the installed Photoshop executable, e.g. PowerShell: `Start-Process -FilePath 'C:\Program Files\Adobe\Adobe Photoshop 2026\Photoshop.exe' -ArgumentList '-r','"C:\absolute path\probe.jsx"' -WindowStyle Hidden`. Discover the actual installed executable if this path differs. The command returning successfully only means it was launched: wait for the unique status file and inspect its contents. Report timeouts or script errors honestly. Do not assume COM sees the same running instance.
-3. For edits, enumerate nested groups and actual text-layer contents, fonts, bounds and visibility before mapping changes. Work on a duplicate unless the user explicitly requests changing the original. Preserve editable text, original layers, masks, effects and user-requested scope. Never rasterize as a substitute for editable text. Write output to an authorized location without overwriting existing files unexpectedly.
-4. For multilingual work, use the user's exact translations and prices. Check glyph coverage and rendering; select a properly licensed free commercial font when needed. Treat each heading, sentence, or price as one typographic unit: use the same appropriate font and actual font variant for its mixed-language text, currency symbol, digits and unit, even across separate layers, unless the user requests otherwise. Size differences may preserve hierarchy, such as a prominent price with a smaller currency and unit. For a heading that should have uniform size, check effective rendered size including each layer's transform, not just the displayed point size. Where the original text was split only to fit, use one editable text layer on one line when the translation fits within the existing decorative boundaries with breathing room; otherwise wrap as needed. A missing translation or slash must be interpreted in context; do not invent copy.
-5. Save a layered PSD, reopen or inspect it, verify text and layer editability, and export a visual preview for inspection. Keep the original and user data safe; do not close unsaved documents or disable prompts indiscriminately.
+1. 根据 Photoshop 的实时状态确定目标文档，不凭旧截图判断。在可写的工作文件夹中编写只读 JSX 探测脚本。脚本须包含 `#target photoshop`，将状态以 UTF-8 编码写入专用且名称唯一的文件，并报告 `app.documents.length`、文档名称和相关图层。避免弹出对话框。做任何改动前，先检查实时探测结果。
+2. 使用已安装的 Photoshop 可执行文件运行脚本。例如，在 PowerShell 中运行 `Start-Process -FilePath 'C:\Program Files\Adobe\Adobe Photoshop 2026\Photoshop.exe' -ArgumentList '-r','"C:\absolute path\probe.jsx"' -WindowStyle Hidden`。若路径不同，先查明实际安装的可执行文件位置。命令成功返回仅表示已启动程序，须等待本次专用的状态文件生成并查看其内容。如实报告超时或脚本错误。不要假定 COM 访问的是同一个正在运行的实例。
+3. 编辑前，先逐一列出嵌套图层组，以及文字图层的实际内容、字体、边界和可见性，再确定各项修改对应的图层。除非用户明确要求更改原件，否则在副本上操作。保留可编辑文字、原始图层、蒙版和效果，严格遵守用户要求的修改范围。绝不能用栅格化代替可编辑文字。将结果写入已获授权的位置，避免意外覆盖已有文件。
+4. 制作多语言版本时，逐字使用用户提供的译文和价格。检查字形覆盖范围和渲染效果，必要时选择具备适当授权且可免费商用的字体。将每个标题、句子或价格视为一个排版单元。除非用户另有要求，即使分属不同图层，同一单元中的多语种文字、货币符号、数字和单位也应使用同一款合适的字体及完全相同的实际字体变体。可以通过字号差异保留层级，例如突出价格数字，缩小货币符号和单位。标题需要统一字号时，须计入每个图层的变换，核对实际渲染尺寸，不能只看面板显示的字号。若原文仅为适应空间而拆分，且译文能在现有装饰边界内单行排下并留出舒适余量，就使用一个可编辑文字图层排成一行，否则按需换行。遇到译文缺失或出现斜杠时，须结合上下文判断含义，不得自行编造文案。
+5. 保存分层 PSD，重新打开或检查文件，确认文字和图层仍可编辑，并导出预览图供目视检查。保护好原件和用户数据，不得关闭未保存的文档或一概禁用提示。
 
-## Required visual review for multilingual PSDs
+## 多语言 PSD 必须进行的视觉检查
 
-Review the actual rendered final PSD at full-page scale and at readable close-up scale for every changed section before delivery. Act as a professional designer responsible for the finished visual quality: actively identify and fix any obvious design defects, including issues beyond the examples below. These checks are prompts, not an exhaustive checklist or a substitute for judgment. Look at the composition as a whole, not just layer coordinates or a successful script result. Compare the translated content with the original design and the user's approved direction. Check text correctness, glyph shaping, clipping and font substitution first.
+交付前查看最终 PSD 的实际渲染结果，既要检查整页效果，也要将每处改动放大到清晰可读的比例逐一检查。以对成品视觉质量负责的专业设计师标准，主动发现并修复所有明显的设计缺陷，包括下列示例之外的问题。以下检查项仅用于提醒，无法穷尽所有情况，也不能替代专业判断。审视整体构图，不能只看图层坐标或脚本是否成功运行。将译后内容与原始设计和用户已确认的方向对照。优先检查文字是否正确、字形组合与呈现是否正确、有无裁切和字体替换。
 
-- Check the visual hierarchy and rhythm across the page: sizes, line spacing, relationships between headings, labels, prices and buttons, and consistent spacing among comparable cards. Keep the intended emphasis without making text unnecessarily small or oversized.
-- Check text against the actual visible borders, background shapes and neighboring decorative marks, including rotated tabs and diagonal badges. Leave comfortable, balanced space on every relevant side; prevent text, accents or effects from touching or crossing the boundary.
-- Check horizontal and vertical alignment within buttons, badges, cards and between decorative marks. Center by visual weight within the shape the viewer actually sees, not mechanically by the layer or shape's bounding box. Account for clipped or off-canvas parts, rounded ends, asymmetric borders, decorative artwork, rotated text, glyph shape and Thai ascenders or descenders. Use bounds only as a starting point; inspect the actual rendering at a useful close-up scale, make small optical adjustments in either direction, and re-render to verify. Compare repeated buttons side by side for consistent perceived alignment.
-- Treat each price as a cohesive group: maintain its intended size hierarchy, use the same actual font variant, tune the gaps between currency, digits and unit, align their baselines naturally, and center the complete group within its card. Compare equivalent groups side by side.
-- Also use judgment to catch any other evident defects, such as collisions, awkward line breaks, imbalanced density, inconsistent treatments, weak readability, distracting overlaps, unintended color or effect changes, and mismatched repeated elements. Consider the specific design and script rather than forcing generic measurements; do not alter intentional art or expand beyond the requested scope.
-- Fix issues within the user's authorized scope, render and visually inspect again, and repeat until the changed areas fit and read naturally and the page feels coherent. Preserve editable text and existing artwork. If the preview or a needed check cannot be obtained, state the limitation rather than claiming visual approval.
+- 检查整页的视觉层级与节奏，包括尺寸、行距、标题与标签、价格和按钮之间的关系，以及同类卡片的间距是否一致。保留原定的视觉重点，避免文字过小或过大。
+- 对照实际可见的边框、背景形状及邻近装饰图形检查文字，包括旋转的标签和倾斜的徽章。相关各边均须留出舒适、均衡的空间，避免文字、重音符号或效果触碰边界或越界。
+- 检查按钮、徽章、卡片内以及装饰图形之间的水平和垂直对齐。以观看者实际看到的形状为准，按视觉重心居中，避免机械地按图层或形状的外接框居中。考虑已裁切或超出画布的部分、圆弧端部、不对称边框、装饰图案、旋转文字、字形及泰文字形的上伸或下伸部分。边界数据仅作为起点，须放大到合适比例查看实际渲染效果，按视觉需要向任一方向微调，再重新渲染验证。将重复出现的按钮并排比较，确保视觉对齐一致。
+- 将每个价格作为一个整体处理。保留预期的大小层级，使用完全相同的实际字体变体，微调货币符号、数字和单位之间的间距，使基线自然对齐，并将整个价格组合在所属卡片中居中。将同类价格组合并排比较。
+- 还须运用专业判断发现其他明显缺陷，如元素碰撞、换行生硬、疏密失衡、处理方式不一致、可读性差、重叠干扰阅读、颜色或效果意外变化，以及重复元素不匹配。结合具体设计和文字书写系统判断，避免硬套通用尺寸标准。不得改变有意为之的美术设计或超出用户要求的范围。
+- 在用户授权范围内修复问题，重新渲染并目视复查，反复调整，直至修改区域的排布和阅读都自然、整页协调一致。保留可编辑文字和现有美术素材。若无法取得预览或完成必要检查，须说明限制，不得声称已通过视觉验收。
 
-For this user, deliver one clearly named final PSD per requested version and avoid leaving intermediate PSD tabs open. Keep original or unrelated documents that the user already had open. Close only temporary working documents created by the task; keep the final PSD active. After confirming the final PSD is saved and usable, remove temporary working backups created solely for the task so they do not consume disk space. Do not delete originals, unrelated files, or discard possible user edits.
+为该用户交付时，每个要求的版本只提供一个命名清晰的最终 PSD，避免让中间版本的 PSD 标签页保持打开。保留用户原先打开的原始文档和无关文档。只关闭本次任务创建的临时工作文档，让最终 PSD 保持为当前活动文档。确认最终 PSD 已保存且可用后，移除仅为本次任务创建的临时工作备份，以免占用磁盘空间。不得删除原件、无关文件或丢弃用户可能做过的编辑。
 
-Use current sandbox permissions and approval rules. A global skill provides guidance, not extra filesystem or UI permissions. If native scripts cannot execute or results are inaccessible, explain the actual blocker; do not claim completion.
+遵循当前沙箱权限和审批规则。全局技能仅提供操作指导，不会额外授予文件系统或 UI 操作权限。若原生脚本无法执行或无法访问执行结果，须说明实际阻碍，不得声称已完成。

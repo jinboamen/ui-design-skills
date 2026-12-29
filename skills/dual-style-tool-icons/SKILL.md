@@ -3,63 +3,63 @@ name: dual-style-tool-icons
 description: "为同一个工具制作三套图标方案，输出三个可编辑 SVG 和六个 PNG 文件。"
 ---
 
-# Color & Frost Tool Icons
+# Color 与 Frost 双风格工具图标
 
-Create a single delivery folder named after the tool. It must contain six Color files and three Frost files; do not add files at the delivery-folder root. Read [delivery.md](references/delivery.md) before producing files.
+只建一个以工具名称命名的交付文件夹，其中必须包含六个 Color 文件和三个 Frost 文件。不得在交付文件夹根目录添加文件。制作文件前先阅读 [delivery.md](references/delivery.md)。
 
-Use the default [fast workflow](references/fast-workflow.md): three image-generated foreground concepts shared between the two PNG product treatments, with three separately authored Color SVGs. Independence means PNGs are independent of the new SVGs; it does not require generating the same concept twice for two products.
+默认采用[快速工作流程](references/fast-workflow.md)。用生图工具生成三套前景方案，供两款产品的 PNG 共用，再分别绘制三个 Color SVG。独立制作是指 PNG 的制作不依赖新绘制的 SVG，无须为两款产品把同一方案各生成一次。
 
-## No Figma at generation time
+## 生成时不使用 Figma
 
-Use the local files in `assets/manifest.json`. Each style has a distinct template library. Use a separate image generation tool for foregrounds.
+使用 `assets/manifest.json` 中列出的本地文件。每种风格都有独立的模板库。前景使用单独的生图工具生成。
 
-Read [offline-use.md](references/offline-use.md) and run `python3 scripts/check_offline_assets.py` before selecting templates. The current package has only the assets declared in its manifest; never claim all 33 are present unless the complete-library check passes.
+选择模板前，先阅读 [offline-use.md](references/offline-use.md)，再运行 `python3 scripts/check_offline_assets.py`。当前资源包只含清单中声明的素材，除非通过完整素材库检查，否则不得声称已备齐全部 33 项素材。
 
-## Start
+## 准备工作
 
-1. Identify the tool name, its primary action, object, and outcome. Ask one concise question only if the function is genuinely unclear.
-2. Develop three distinct *visual metaphors*, not three unrelated art styles. For example, a repair tool can use a wrench + spark, a shield + patch, and a chip + restore arrow.
-3. Select a locally bundled original template from `assets/manifest.json`; do not query Figma. Keep the 24-item Color catalogue and nine-item Frost catalogue as the allowed universe, but select only entries with actual files. If a requested template is missing, report the missing asset to the package owner, not a Figma login requirement to the colleague.
-4. Read [Color](references/color-style.md) and [Frost](references/frost-style.md) before composing.
-5. Load and follow the `imagegen` skill before creating any PNG asset.
-6. Read [foreground-quality.md](references/foreground-quality.md) before generating or extracting a foreground. Approve the contour at its final display size before applying template effects. Evaluate the actual pixels before accepting a result.
+1. 明确工具名称、主要操作、操作对象及结果。仅在功能确实不清楚时，简短地提一个问题。
+2. 构思三种不同的*视觉隐喻*，避免采用三种毫不相关的美术风格。例如，修复工具可以用扳手加火花、盾牌加补丁、芯片加还原箭头来表现。
+3. 从 `assets/manifest.json` 中选择随包提供的本地原始模板，不查询 Figma。可选范围限定为 Color 目录中的 24 项和 Frost 目录中的九项，且只可选用有实际文件的条目。若缺少指定模板，向资源包维护者报告缺失的素材，不要要求使用者登录 Figma。
+4. 合成前先阅读 [Color](references/color-style.md) 和 [Frost](references/frost-style.md) 的风格说明。
+5. 创建任何 PNG 素材前，先加载并遵循 `imagegen` 技能。
+6. 生成或提取前景前，先阅读 [foreground-quality.md](references/foreground-quality.md)。先按最终显示尺寸确认轮廓合格，再应用模板效果。验收前须查看实际像素。
 
-## Design the Three Concepts
+## 设计三套方案
 
-Use one shared function brief for all deliverables, then adapt it per product. Keep each option recognizably about the same tool while varying the central silhouette or supporting motif.
+所有交付物共用一份功能说明，再针对各产品进行适配。各方案应让人一眼认出是同一工具，同时在主体轮廓或辅助图形上有所区别。
 
-Default to precise geometric UI foregrounds: shared line weights and radius tokens, centred details, equal mirrored parts and controlled curves. Cuteness means rounded proportions, not hand-drawn irregularity. Follow the construction and geometry checks in `references/foreground-quality.md` before approving any foreground.
+前景默认采用几何精确的 UI 图形。统一使用线宽和圆角半径设计令牌，细节居中，镜像部件等大，曲线走势可控。用圆润的比例表现可爱感，避免手绘式的不规则形状。确认任何前景合格前，按 `references/foreground-quality.md` 检查结构和几何细节。
 
-Foregrounds must be filled (面性) icons, not outline/linear icons. Keep the primary object as a substantial solid mass; use only small cutouts or contrasting filled details for meaning. For a clock, the clock face/body is filled and the hands are small contrasting details; never hollow the entire dial into a ring. A thin decorative inner contour may accent the filled object but cannot replace its fill.
+前景必须使用面性图标，禁止使用轮廓式或线性图标。主体应有厚实的实心块面，只用小面积镂空或有对比的实色细节传达含义。例如，时钟的表盘或钟体应为实心，指针作为有对比的小细节，绝不能把整个表盘挖空成圆环。可用细装饰内轮廓点缀实心主体，但必须保留填充。
 
-Never use text, watermark, generic AI illustration scenery, people, arbitrary brand logos, or a copied competitor icon. Use a platform/game mark only when the tool explicitly concerns that platform/game and the user provides an authorized asset.
+禁止使用文字、水印、泛化的 AI 插画场景、人物、随意添加的品牌标志或照搬的竞品图标。仅当工具明确针对某个平台或游戏，且用户提供了已获授权的素材时，才可使用相应的平台或游戏标志。
 
-## Produce Color
+## 制作 Color 图标
 
 ### SVG
 
-Create three native, editable 40×40 SVG files. Follow `references/color-style.md`: choose a catalogued baseplate from the 24 supplied vector bases, preserve its vector geometry and ALL original gradient, opacity, outline, blend and shadow properties, and add a new foreground above it. Do not replace the template with a generic gradient circle. The final SVG must contain no embedded raster or external asset. Give every foreground corner and endpoint a real radius of at least 1px; any foreground contour must use the exact rounded silhouette clipped inward. Inspect centring, corners and template fidelity at actual size and 8×.
+创建三个原生可编辑的 40×40 SVG 文件。遵循 `references/color-style.md`，从随附的 24 个矢量底板中选用目录已收录的款式，保留其矢量几何结构以及全部原始渐变、不透明度、描边、混合和阴影属性，再在上方添加新前景。不得用通用渐变圆替换模板。最终 SVG 不得嵌入位图或引用外部素材。前景的每个转角和端点都须有至少 1px 的实际圆角半径。前景描边须严格沿圆角轮廓向内裁切。分别按实际尺寸和 8× 放大检查居中、转角及模板还原度。
 
 ### PNG
 
-Create three separate 80×80 PNGs from three image-generated foreground concepts. By default reuse those concepts for Frost's PNG treatment as well, retaining holes/folds that both products need. They must not be exported, rasterized, traced, composited from, or passed as reference from the just-created SVG files. Give image generation the shared function brief plus the confirmed reference shapes and a request for clean neutral foregrounds; then apply Color's own documented colours and materials. Use only the bundled original 80×80 baseplate PNG named in the manifest. Never repaint it in pixels or with image generation. Exporting that ORIGINAL blank template is allowed; exporting the NEW complete SVG as a PNG is forbidden. Same-number SVG and PNG must select the same approved template. No extra 1px border for Color; preserve natural transparent corners and the entire rim without cropping or erasing edge pixels.
+将生图工具生成的三套前景方案各制成一张独立的 80×80 PNG，共三张。默认将这些方案也用于 Frost 的 PNG，保留两款产品都需要的孔洞和折叠结构。不得直接导出、栅格化、描摹或合成刚绘制的 SVG 来制作 PNG，也不得将这些 SVG 用作生图参考。向生图工具提供共用的功能说明和已确认的参考形状，要求生成干净、中性的前景，再按 Color 文档应用其专用配色和材质。底板只可使用清单中指定、随包提供的原始 80×80 底板 PNG。禁止逐像素重绘或用生图工具重绘底板。允许导出原始空白模板，禁止将新绘制的完整 SVG 导出为 PNG。相同编号的 SVG 和 PNG 必须选用同一个已获准的模板。Color 不额外添加 1px 边框，应保留自然透明的边角和完整外缘，不得裁切或擦除边缘像素。
 
-The PNG counterpart shares the option number and function brief with its SVG, but need not be pixel-identical. It must still look like a Color icon at 80px.
+对应的 PNG 与 SVG 共用方案编号和功能说明，无须逐像素一致。PNG 在 80px 下仍须呈现明确的 Color 图标风格。
 
-## Produce Frost
+## 制作 Frost 图标
 
-Create three 80×80 PNGs using the Frost template system and the same approved image-generated foreground concepts as Color by default. There are exactly nine approved baseplates, not nine freely interpreted colour palettes. Follow `references/frost-style.md`: reuse the bundled original baseplate and foreground recipe, and compose locally with `scripts/compose_offline.py`. Reuse the baseplate unchanged apart from uniform sizing/placement. Only the central functional silhouette is new; its gradient fill, gradient outline, and two shadows must reuse the selected template's actual parameters. Never feed a complete badge to image generation and accept a repainted baseplate. If a requested template is not bundled, report it as missing; do not connect to Figma or invent a substitute.
+使用 Frost 模板体系制作三张 80×80 PNG，默认与 Color 共用已确认的生图前景方案。获准的底板恰好有九个，不得将其当作九套可自由发挥的配色。遵循 `references/frost-style.md`，复用随附的原始底板和前景样式参数，用 `scripts/compose_offline.py` 在本地合成。底板只允许等比缩放和调整位置，其余保持原样。仅重新设计中央的功能图形轮廓，其渐变填充、渐变描边和两层阴影必须复用所选模板的实际参数。绝不能将完整徽章交给生图工具后采用它重绘的底板。若资源包未包含指定模板，报告缺失情况，不得连接 Figma 或自行编造替代模板。
 
-Use image generation to create or refine the foreground concept; do not allow it to invent a new baseplate. Render at a larger working size if helpful, then export the final 80×80 PNG with transparent outer corners and a fully transparent one-pixel border on all four sides.
+使用生图工具创建或细化前景方案，禁止让它另行生成底板。必要时可按更大的工作尺寸渲染，最后导出 80×80 PNG，保持外角透明，四边各留一像素的全透明边框。
 
-## Verify and Deliver
+## 验证与交付
 
-Run from the skill directory. Replace the first Timer with the delivery path and the second with the tool name. Use the validator before handing over. It checks folder structure, filenames, PNG dimensions/alpha, and SVG constraints:
+在技能目录中运行以下命令。将第一个 Timer 替换为交付路径，第二个替换为工具名称。交付前使用校验工具检查文件夹结构、文件名、PNG 尺寸和 alpha 通道，以及 SVG 约束。
 
 ```bash
 python3 scripts/validate_icon_output.py Timer Timer
 ```
 
-Visually inspect each option at 80px against bundled references and baseplate assets. Regenerate any option whose feature is unclear, cropped, inconsistent in style, or too similar to another option.
+逐一按 80px 查看各方案，与随附的参考图和底板素材对照。若功能表达不清、画面被裁切、风格不统一或与其他方案过于相似，须重新生成该方案。
 
-In the handoff, state the three metaphors and the Frost baseplate selected for each option. Do not claim a Color PNG was independently generated unless it was actually produced without using the new SVG as its source.
+交付时说明三种视觉隐喻，以及每套方案选用的 Frost 底板。只有在制作 Color PNG 时确实未使用新绘制的 SVG 作为来源，才可声称该 PNG 为独立生成。
