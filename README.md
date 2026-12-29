@@ -1,57 +1,58 @@
 # UI Design Skills
 
-**从需求生成 Figma 设计稿，把 Figma 还原成前端，把一张 KV 扩展成完整活动页。**
+面向设计师和前端开发者的 14 个 AI 技能。按要完成的工作选择技能，点击「详细说明」查看使用步骤和交付要求。
 
-面向设计师与前端开发者的 AI Agent Skills，提供 AI → Figma 设计、Figma 精准还原、运营活动页制作、素材检查和交付验收流程。
-
-AI skills for **Figma-to-code**, **UI design**, and **campaign landing pages**, with asset validation and delivery workflows.
-
-[查看技能](#选择技能) · [AI → Figma 完整工作流与示意图](skills/ai-figma-design-workflow/README.md#流程示意图) · [一键安装](#一键安装) · [直接下载 ZIP](#直接下载-zip) · [版本发布](https://github.com/jinboamen/ui-design-skills/releases)
+[UI（8 个）](#ui) · [运营视觉（6 个）](#运营视觉) · [一键安装](#一键安装) · [直接下载 ZIP](#直接下载-zip) · [版本发布](https://github.com/jinboamen/ui-design-skills/releases)
 
 ## 选择技能
 
+### UI
+
 | 你想完成的工作 | Skill | 输入与交付 | 详细说明 |
 | --- | --- | --- | --- |
-| 设计原创卡通 IP、品牌吉祥物或系列角色 | `brand-mascot-design` | 原型、品牌或概念需求 → 角色方案，可按需延展表情动作与三维材质 | [原创品牌 IP 设计](skills/brand-mascot-design/SKILL.md) |
-| 从需求、原型或已有设计生成可编辑 Figma 稿 | `ai-figma-design-workflow` | 需求与设计资料 → 独立 UI 样张、组件化 Figma、自动布局与自适应验收 | [AI → Figma 设计交付](skills/ai-figma-design-workflow/README.md) |
-| 把设计稿还原成前端，或排查还原偏差 | `figma-precision-delivery` | Figma 文件与节点、目标项目 → 页面实现、原生素材、交互和视觉验收结果 | [Figma 精准还原](skills/figma-precision-delivery/README.md) |
-| 从一张主视觉 KV 制作完整活动页 | `v1-activity-page` | KV 与活动配置 → 三套样张选一套、1920px 静态页面、分层 PNG、独立装饰和整页预览 | [V1 活动页制作](skills/v1-activity-page/README.md) |
-| 按现有后台制作单列、双列或混排活动素材 | `v2-activity-page` | KV 与后台规格 → 三套完整样张选一套、2× 独立素材、整页预览 | [V2 活动生成](skills/v2-activity-page/README.md) |
-| 设计深色桌面工具弹窗 | `desktop-tool-modal` | 功能和控件需求 → 可编辑弹窗、控件状态与滚动布局 | [桌面工具弹窗](skills/desktop-tool-modal/SKILL.md) |
-| 制作营销网站或对比页 | `landing-page-design-kit` | 文案或原型 → Figma 或 Pencil 桌面网页 | [营销网站排版](skills/landing-page-design-kit/SKILL.md) |
-| 将文档做成双端网页 | `responsive-web-layout` | 需求文档 → 桌面和手机两套布局，检查组件复用和文字适配 | [响应式网页设计](skills/responsive-web-layout/SKILL.md) |
-| 制作圆形功能入口图标 | `round-feature-icon` | 关键词 → 一张 240 × 240 PNG 图标 | [圆形功能图标](skills/round-feature-icon/SKILL.md) |
-| 为同一工具制作两种风格的图标 | `dual-style-tool-icons` | 功能描述 → 三套方案，共 3 个 SVG 和 6 个 PNG | [双风格工具图标](skills/dual-style-tool-icons/SKILL.md) |
-| 分步确定头像或音效图标 | `guided-voice-avatar` | 三轮问答 → 三张独立的 256 × 256 PNG | [问答式声音头像](skills/guided-voice-avatar/SKILL.md) |
-| 一句话生成头像或音效图标 | `instant-voice-avatar` | 简短描述 → 跳过问答，直接生成三张方图 | [快捷声音头像](skills/instant-voice-avatar/SKILL.md) |
-| 在手机上验收和复测界面 | `mobile-ui-review` | 设计稿与 Android 或 iOS 真机 → 本地验收记录，可按授权同步表格 | [移动端 UI 验收](skills/mobile-ui-review/SKILL.md) |
+| 设计深色桌面工具弹窗 | `desktop-tool-modal` | 功能与控件需求 → Figma 弹窗、控件状态和滚动布局 | [桌面弹窗](skills/desktop-tool-modal/SKILL.md) |
+| 设计营销网站、专题页或对比页 | `landing-page-design-kit` | 文案或原型 → Figma 或 Pencil 桌面网页设计稿 | [营销网页](skills/landing-page-design-kit/SKILL.md) |
+| 为同一网页设计桌面版和手机版 | `responsive-web-layout` | 需求文档 → 两套响应式布局，复用组件并检查文字适配 | [响应式网页](skills/responsive-web-layout/SKILL.md) |
+| 制作圆形功能入口图标 | `round-feature-icon` | 功能关键词 → 1 张 240 × 240 PNG | [圆形图标](skills/round-feature-icon/SKILL.md) |
+| 为同一工具设计两种风格的图标 | `dual-style-tool-icons` | 功能描述 → 3 套方案，共 3 个可编辑 SVG 和 6 张 PNG | [双风格图标](skills/dual-style-tool-icons/SKILL.md) |
+| 通过问答确定声音头像或音效图标 | `guided-voice-avatar` | 三轮问答确定形象、参考和配色 → 3 张 256 × 256 PNG | [问答式头像](skills/guided-voice-avatar/SKILL.md) |
+| 用一句话生成声音头像或音效图标 | `instant-voice-avatar` | 简短描述 → 直接生成 3 张同风格的 256 × 256 PNG | [快捷头像](skills/instant-voice-avatar/SKILL.md) |
+| 在手机上验收或复测界面 | `mobile-ui-review` | 设计稿与 Android 或 iOS 真机 → 本地问题记录，可按授权同步验收表 | [真机验收](skills/mobile-ui-review/SKILL.md) |
 
-本地使用时，复制所需技能的完整目录，保留其中的脚本、参考文档和素材。在线安装前请确认目标分支已经包含该技能。
+### 运营视觉
+
+| 你想完成的工作 | Skill | 输入与交付 | 详细说明 |
+| --- | --- | --- | --- |
+| 设计原创 IP、品牌吉祥物或系列角色 | `brand-mascot-design` | 品牌、原型或概念 → 角色方案，可扩展表情、动作和三维材质 | [品牌 IP](skills/brand-mascot-design/SKILL.md) |
+| 从需求或原型生成可编辑的 Figma 稿 | `ai-figma-design-workflow` | 需求与设计资料 → UI 样张、组件化设计稿、自动布局与自适应验收 | [AI → Figma](skills/ai-figma-design-workflow/README.md) |
+| 把设计稿还原成前端，或排查还原偏差 | `figma-precision-delivery` | Figma 节点与前端项目 → 页面实现、原生素材、交互和视觉验收结果 | [Figma 还原](skills/figma-precision-delivery/README.md) |
+| 从一张主视觉 KV 制作完整活动页 | `v1-activity-page` | KV 与活动配置 → 三套样张选一套，交付 1920px 静态页、分层 PNG 和整页预览 | [V1 活动页](skills/v1-activity-page/README.md) |
+| 按后台规格制作单列、双列或混排活动素材 | `v2-activity-page` | KV 与后台规格 → 三套样张选一套，交付 2× 独立素材和整页预览 | [V2 活动素材](skills/v2-activity-page/README.md) |
+| 修改分层 PSD 或制作多语言版本 | `photoshop-native-psd` | PSD 源文件与修改要求 → 保留可编辑文字、图层和效果的 PSD 及预览图 | [PSD 编辑](skills/photoshop-native-psd/SKILL.md) |
+
+[查看 AI → Figma 完整工作流与示意图](skills/ai-figma-design-workflow/README.md#流程示意图)
 
 ## 一键安装
 
-已安装 Node.js、可使用 `npx` 时，在终端运行以下命令，按提示选择技能及目标客户端：
+安装 Node.js 后，在终端运行以下命令，从 `main` 分支选择技能和目标客户端。
 
 ```sh
-npx skills add jinboamen/ui-design-skills
+npx skills add https://github.com/jinboamen/ui-design-skills/tree/main
 ```
 
-只安装其中一个技能：
+只想安装一个技能时，把 `--skill` 后面的名称换成表格中对应的 `Skill`。以下命令安装「桌面弹窗」。
 
 ```sh
-npx skills add jinboamen/ui-design-skills --skill ai-figma-design-workflow
-npx skills add jinboamen/ui-design-skills --skill figma-precision-delivery
-npx skills add jinboamen/ui-design-skills --skill v1-activity-page
-npx skills add jinboamen/ui-design-skills --skill v2-activity-page
+npx skills add https://github.com/jinboamen/ui-design-skills/tree/main --skill desktop-tool-modal
 ```
 
-先查看可发现的技能，不进行安装：
+只查看技能列表时，使用 `--list`。
 
 ```sh
-npx skills add jinboamen/ui-design-skills --list
+npx skills add https://github.com/jinboamen/ui-design-skills/tree/main --list
 ```
 
-以上使用 [Skills CLI](https://github.com/vercel-labs/skills)。命令安装的是技能文件；执行具体工作还需要下面列出的工具和输入。
+以上命令使用 [Skills CLI](https://github.com/vercel-labs/skills)。开始任务前，请先核对[所需工具和输入](#使用前准备)。
 
 ### AI Figma 的 Codex 全局规范配置
 
@@ -69,19 +70,26 @@ scripts/sync-global-rules.ps1，同步 Codex 全局 Figma 规范，
 
 ## 直接下载 ZIP
 
-不熟悉命令行，可以直接下载发布包：
+[下载全部 14 个技能（main 分支 ZIP）](https://github.com/jinboamen/ui-design-skills/archive/refs/heads/main.zip)。解压后打开 `skills/`，把需要的**整个技能文件夹**复制到 AI 客户端的技能目录，保留其中的参考文档、脚本和素材。
 
-| 技能 | 最新已发布版本 | 下载 | 发布说明 |
+如需固定版本，可单独下载以下发布包。它们可能早于 `main` 分支中的最新修改。
+
+| 技能 | 发布版本 | 下载 | 发布说明 |
 | --- | --- | --- | --- |
 | AI → Figma 设计交付 | v1.0.1 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/ai-figma-design-workflow-v1.0.1/ai-figma-design-workflow-v1.0.1.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/ai-figma-design-workflow-v1.0.1) |
 | Figma 精准还原交付 | v1.0.0 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/figma-precision-delivery-v1.0.0/figma-precision-delivery-v1.0.0.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/figma-precision-delivery-v1.0.0) |
 | V1 活动页制作 | v1.2.0 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/v1-activity-page-v1.2.0/v1-activity-page-v1.2.0.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/v1-activity-page-v1.2.0) |
 
-解压后，打开版本文件夹，将里面与技能同名的**整个文件夹**放入所用 AI 客户端的技能目录，并按客户端方式加载。只复制 `SKILL.md` 会缺少参考文档和脚本。
-
-每个 Release 附 `SHA256SUMS.txt`，可用于核对下载包完整性。
+单独下载的发布包解压后，在版本文件夹内找到与技能同名的目录，整份复制。可用发布页的 `SHA256SUMS.txt` 核对下载包完整性。
 
 ## 复制提示词开始使用
+
+### 桌面工具弹窗
+
+```text
+使用 $desktop-tool-modal，根据附件中的功能和控件清单，在 Figma 里设计深色工具弹窗。
+保留原文案，展示控件状态，并检查内容较长时的滚动和底部按钮位置。
+```
 
 ### AI → Figma 设计
 
@@ -125,12 +133,15 @@ scripts/sync-global-rules.ps1，同步 Codex 全局 Figma 规范，
 先确认模块、排列、头图高度与背景方式，展示三套样张；选定后精修一套正式素材。
 ```
 
-支持单列、双列及逐行混排。公开版不含私人后台资料，示例尺寸须按目标页面核实。V2 当前通过上方仓库安装命令获取，尚未提供独立 Release 下载包。
+支持单列、双列及逐行混排。公开版不含私人后台资料，示例尺寸须按目标页面核实。V2 可通过[一键安装](#一键安装)或[完整 ZIP](#直接下载-zip) 获取。
 
 ## 使用前准备
 
 | 项目 | 需要准备 |
 | --- | --- |
+| 桌面弹窗与网页设计 | 功能清单、文案或原型，目标 Figma 文件的读写权限。营销网页也可使用 Pencil |
+| 品牌 IP 设计 | 品牌背景、角色原型或概念描述。需要出图时准备图片生成工具 |
+| 分层 PSD 编辑 | Windows 版 Photoshop、可运行 JSX 脚本的环境、PSD 源文件和修改要求。多语言版本另需确认译文 |
 | AI → Figma 设计 | 本轮需求与内容、搜索及看图能力、目标 Figma 读写/截图权限与对应操作技能；需生成位图时准备图片生成能力 |
 | Figma 还原 | 设计文件与精确节点的访问权限、必要的 Figma 读取和导出工具、目标前端项目、浏览器验收能力 |
 | 活动页制作 | 本次 KV 和业务配置、图片生成、网页搜索与图片查看、浏览器预览和截图能力 |
@@ -147,45 +158,14 @@ python -m pip install Pillow
 
 ## 仓库结构
 
-技能位于 `skills/` 下，每个目录以 `SKILL.md` 为入口。下方展示部分目录的内部结构。
+`main` 分支下的 [skills/](skills/) 目录包含全部技能。每个技能以 `skills/<技能名>/SKILL.md` 为入口，按需附带参考文档、脚本、素材和客户端配置。上方的分类仅用于浏览，安装时直接使用表中的技能名。
 
-```text
-README.md
-skills/
-├── ai-figma-design-workflow/
-│   ├── README.md
-│   ├── SKILL.md
-│   ├── LICENSE
-│   ├── agents/
-│   ├── references/
-│   └── scripts/
-├── figma-precision-delivery/
-│   ├── README.md
-│   ├── SKILL.md
-│   ├── agents/
-│   ├── references/
-│   └── scripts/
-├── v1-activity-page/
-│   ├── README.md
-│   ├── SKILL.md
-│   ├── agents/
-│   ├── references/
-│   └── scripts/
-└── v2-activity-page/
-    ├── README.md
-    ├── SKILL.md
-    ├── agents/
-    ├── references/
-    └── scripts/
-```
-
-部分技能另保留同名独立分支及固定版本 Release；默认 `skill` 分支提供集中的安装入口。AI → Figma 技能目录采用 MIT 许可，许可范围以其目录内 LICENSE 为准。
+AI → Figma 技能采用 MIT 许可，适用范围见该目录的 [LICENSE](skills/ai-figma-design-workflow/LICENSE)。
 
 ## 反馈与维护
 
 遇到问题可 [提交 Issue](https://github.com/jinboamen/ui-design-skills/issues)，说明使用的技能、客户端、预期结果与实际问题。请附上可公开的示例和截图。
 
-更新技能时同步主分支目录、对应技能分支及相关说明；发布新版本时重新生成下载包并检查。
+新增或更新技能时，请同步维护 `skills/` 下的文件和[技能索引](#选择技能)。发布新版本时，重新生成下载包并检查。
 
 如果这些流程对你有帮助，欢迎 Star 收藏，或将仓库分享给需要设计还原与活动页制作的同学。
-
