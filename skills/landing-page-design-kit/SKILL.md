@@ -1,136 +1,136 @@
 ---
 name: landing-page-design-kit
-description: "根据需求和原型在 Figma 或 Pencil 中制作营销网站、专题页和对比页。"
+description: "根据需求和原型，在 Figma 或 Pencil 中创建、修改或评估营销网站、专题页和对比页的设计稿。"
 ---
 
-# Landing Page Web Design System
+# 落地页设计系统
 
-Use this skill whenever the user asks to create, revise, or evaluate Landing Page web design output. The skill is for design generation and design guidance, not implementation code unless the user explicitly asks for code.
+用户要求新建、修改或评估落地页设计稿时，使用本技能。本技能用于生成设计稿和提供设计指导，仅在用户明确要求编写代码时才提供实现代码。
 
-## Priority
+## 优先级
 
-1. The user's latest written requirements override this skill and any existing Figma/Pencil design.
-2. This skill's hard rules override visual details found in older drafts.
-3. Current source designs, prototypes, or docs provide content structure and context.
-4. Ant Design conventions guide components where they do not conflict with Landing Page rules.
+1. 用户最新的书面需求优先于本技能以及已有的 Figma 或 Pencil 设计。
+2. 本技能的硬性规则优先于旧稿中的视觉细节。
+3. 当前的源设计稿、原型或文档提供内容结构和背景信息。
+4. 在与落地页规则不冲突的前提下，组件设计遵循 Ant Design 规范。
 
-## Default Workflow
+## 默认工作流程
 
-1. Identify the target: default to Figma; use Pencil only when the user asks for Pencil.
-2. Inspect the input:
-   - For Figma links, use Figma MCP metadata and design context, not screenshots alone.
-   - For images or screenshots, extract structure, content, and intent before designing.
-   - For documents, identify business goal, search intent, required sections, CTAs, and content hierarchy.
-3. Before generating any canvas/design, summarize the intended page structure, key sections, and any assumptions. Ask the user to confirm unless they explicitly said to proceed without confirmation.
-4. Load `references/page-patterns.md` as a set of design experience notes, not a fixed module library. Adapt structure to the current brief instead of forcing a preset page template.
-5. After confirmation, generate the design in the chosen target using the rules below.
-6. Validate the result against the checklist in `references/layout-rules.md` and the visual stability checks in `references/page-patterns.md`.
+1. 确定目标工具。默认使用 Figma，仅在用户指定时使用 Pencil。
+2. 检查输入资料。
+   - 对于 Figma 链接，使用 Figma MCP 读取元数据和设计上下文，不能只看截图。
+   - 对于图片或截图，先提取结构、内容和意图，再开始设计。
+   - 对于文档，明确业务目标、搜索意图、必需模块、行动号召（CTA）和内容层级。
+3. 生成任何画布或设计稿前，先概述计划采用的页面结构、关键模块和所做假设。除非用户明确表示无须确认即可继续，否则先请用户确认。
+4. 加载 `references/page-patterns.md`，将其作为设计经验参考，不当作固定的模块库。根据当前需求调整结构，避免生搬硬套预设页面模板。
+5. 确认后，在选定的工具中按下述规则生成设计稿。
+6. 根据 `references/layout-rules.md` 中的检查清单和 `references/page-patterns.md` 中的视觉稳定性检查项验收结果。
 
-## Hard Visual Rules
+## 视觉硬性规则
 
-Load `references/layout-rules.md` before creating or revising a design. Core rules:
+创建或修改设计稿前，先加载 `references/layout-rules.md`。核心规则如下。
 
-- Base system: Ant Design.
-- Canvas width: 1920.
-- Content width: 1320.
-- Module horizontal padding: 300 on each side.
-- All spacing, sizes, widths, heights, and coordinates must be integers.
-- All spacing must be multiples of 4.
-- Letter spacing must be 0.
-- Font: use the current design system’s sans-serif font or an installed sans-serif covering the supplied text.
-- Allowed font sizes: 12, 14, 16, 18, 20, 24, 32, 48.
-- Hero title: 48.
-- Module titles: 32.
-- Multi-line text line-height: 1.5x rounded to an integer.
-- Single-line text uses default font line-height.
-- Text color may only be black at 100%, 85%, 65%, 45%, or 10% opacity.
-- Primary color: #2864D7.
-- Auxiliary colors: rgba(40, 100, 215, 0.05), #F6F6F6, #FFFFFF.
-- Module backgrounds: only #FFFFFF and #F4F7FC.
-- Adjacent modules must not share the same background color.
-- Default hero background: #FFFFFF.
-- Module vertical padding: 120 top and 120 bottom.
-- Gap between modules: 0.
-- Allowed radii: 8, 16, 24.
-- Buttons: radius 8.
-- Normal cards: radius 16.
-- Large visual containers: radius 24.
-- Small card padding: 16.
-- Large card padding: 24.
-- Do not wrap text in standalone frames; place text inside auto-layout structures.
-- Do not place decorative or categorical tags above modules unless the user explicitly asks for them.
-- Use only the copy provided by the user. Do not invent replacement headings, summaries, CTA text, labels, or helper copy.
-- Module title and module subtitle/lead text should be center-aligned within the page unless the user explicitly asks otherwise.
-- The vertical gap between a module title and its subtitle/lead text must be 16.
-- In the same module, peer cards in the same row should be normalized to the tallest / widest required card so the row reads as a unified grid.
-- Table cells in the same row should also be normalized to the tallest / widest required cell within that row, unless the layout intentionally uses a different role-based width system.
-- FAQ item containers must use #F6F6F6 background and no stroke unless the user explicitly asks otherwise.
-- FAQ item cards must use 48px vertical gap between adjacent items.
+- 基础设计体系采用 Ant Design。
+- 画布宽度为 1920。
+- 内容宽度为 1320。
+- 模块左右内边距各为 300。
+- 所有间距、尺寸、宽度、高度和坐标都必须是整数。
+- 所有间距都必须是 4 的倍数。
+- 字间距必须为 0。
+- 使用当前设计系统的无衬线字体，或已安装且能覆盖所提供文字的无衬线字体。
+- 字号仅限 12、14、16、18、20、24、32、48。
+- 首屏主标题字号为 48。
+- 模块标题字号为 32。
+- 多行文字的行高按字号的 1.5x 计算，四舍五入取整。
+- 单行文字使用字体默认行高。
+- 文字颜色只能使用黑色，不透明度仅限 100%、85%、65%、45% 或 10%。
+- 主色为 #2864D7。
+- 辅助色为 rgba(40, 100, 215, 0.05)、#F6F6F6、#FFFFFF。
+- 模块背景色仅限 #FFFFFF 和 #F4F7FC。
+- 相邻模块不得使用相同背景色。
+- 首屏主视觉默认背景色为 #FFFFFF。
+- 模块上内边距为 120，下内边距为 120。
+- 模块间距为 0。
+- 圆角半径仅限 8、16、24。
+- 按钮圆角半径为 8。
+- 普通卡片圆角半径为 16。
+- 大型视觉容器圆角半径为 24。
+- 小卡片内边距为 16。
+- 大卡片内边距为 24。
+- 将文字放入自动布局结构中，不要用独立的框架包裹文字。
+- 除非用户明确要求，否则不得在模块上方放置装饰性标签或分类标签。
+- 仅使用用户提供的文案。不得自行编写替代标题、摘要、CTA 文案、标签或辅助文案。
+- 除非用户明确要求其他对齐方式，否则模块标题和模块副标题或引导语应在页面内居中对齐。
+- 模块标题与其副标题或引导语之间的垂直间距必须为 16。
+- 同一模块、同一行的同级卡片应按该行所需的最大高度和宽度统一尺寸，让整行形成规整的网格。
+- 同一行的表格单元格也应按该行所需的最大高度和宽度统一尺寸，除非布局有意按单元格的不同用途设置列宽。
+- 除非用户明确要求其他样式，否则 FAQ 条目容器必须使用 #F6F6F6 背景且无描边。
+- 相邻 FAQ 条目卡片之间的垂直间距必须为 48px。
 
-## Landing Page Design Experience
+## 落地页设计经验
 
-Load `references/page-patterns.md` when deciding page structure and module treatment. Use it to infer:
+决定页面结构和模块表现形式时，加载 `references/page-patterns.md`，据此判断以下问题。
 
-- how Landing Page pages balance density and readability
-- how comparison-heavy content should be simplified
-- how cards, tables, CTA blocks, FAQs, and lead paragraphs are visually weighted
-- how to keep a B2B service page polished without looking like a rigid component template
-- how to choose structure from the brief instead of forcing a predefined page type
+- 落地页如何平衡信息密度和可读性
+- 如何简化包含大量对比信息的内容
+- 如何安排卡片、表格、CTA 区块、FAQ 和引导段落的视觉权重
+- 如何让 B2B 服务页面精致且不显得像生硬的组件模板
+- 如何根据需求选择结构，避免强套预设页面类型
 
-## Copy Style
+## 文案风格
 
-Load `references/content-style.md` before writing or rewriting user-facing copy.
+撰写或改写面向用户的文案前，先加载 `references/content-style.md`。
 
-Use the supplied terms, supported claims and exact action labels. Keep calls to action short.
+沿用提供的术语和有依据的表述，操作标签须与原文完全一致。行动号召文案要简短。
 
-Do not write UI self-description such as "this section shows" or "the page includes".
+UI 文案中不得使用“本节展示”或“本页包括”之类描述界面本身的文字。
 
-## Figma Target
+## 在 Figma 中设计
 
-When working in Figma
+在 Figma 中工作时遵循以下规则。
 
-- Default to Figma unless the user specifies Pencil.
-- Use Figma MCP/Plugin workflows appropriate to the environment.
-- Create a 1920-wide frame for each page.
-- Use auto layout for sections, cards, text groups, and repeated rows.
-- Use Ant Design-inspired components where practical: Button, Card, Table, Collapse/FAQ, Tabs, Tag, Statistic, Alert, and Steps.
-- Map Ant components visually to Landing Page tokens rather than using Ant defaults when they conflict.
-- Use the agreed structure when creating nodes.
-- Prefer content-safe auto layout: text should expand vertically before it clips, and containers should stretch to fit realistic Chinese copy.
-- For tables and dense comparison blocks, size columns by content role and expected copy length instead of equal-width splitting.
-- After creation, inspect the design visually and fix clipping, awkward wrapping, broken alignment, and collapsed auto-layout before considering the page done.
-- Remove any auto-generated section eyebrow/tag unless it came from the user brief.
-- Equalize peer-card rows after content is placed so uneven copy length does not leave mismatched card heights or widths.
-- Equalize table rows after content is placed so cells in the same row share a unified height baseline, and unify peer-cell widths when the design calls for matched columns.
+- 除非用户指定 Pencil，否则默认使用 Figma。
+- 根据当前环境选择适用的 Figma MCP/Plugin 工作流程。
+- 为每个页面创建宽度为 1920 的画板。
+- 模块、卡片、文本组和重复行使用自动布局。
+- 条件允许时，参考 Ant Design 的组件设计，包括按钮（Button）、卡片（Card）、表格（Table）、折叠面板或常见问题（Collapse/FAQ）、选项卡（Tabs）、标签（Tag）、统计数值（Statistic）、警告提示（Alert）和步骤条（Steps）。
+- 将 Ant 组件的视觉样式映射到落地页的设计令牌上。若与 Ant 默认值冲突，以落地页规范为准。
+- 创建节点时遵循已确认的结构。
+- 优先采用能完整容纳内容的自动布局。文字应能纵向扩展以避免截断，容器应能随实际中文文案长度拉伸。
+- 表格和信息密集的对比区块应根据各列用途和预期文案长度设置列宽，避免简单等分。
+- 创建后目视检查设计稿，修复裁切、换行不自然、对齐错乱和自动布局塌陷等问题后，才能视为完成。
+- 除非用户需求中提供了模块的眉题或顶部标签，否则移除自动生成的这些内容。
+- 填入内容后，统一同一行同级卡片的尺寸，避免文案长短不一造成卡片高宽不一致。
+- 填入内容后，逐行统一表格单元格的高度基准。若设计要求对应列等宽，还须统一同级单元格的宽度。
 
-## Pencil Target
+## 在 Pencil 中设计
 
-When outputting to Pencil:
+输出到 Pencil 时遵循以下规则。
 
-- Use the Pencil MCP tools to create a 1920-wide page frame.
-- Prefer reusable auto-layout frames for sections, cards, tables, FAQ rows, and CTA blocks.
-- Apply the same tokens and page patterns as Figma.
-- After generating, take a screenshot of the resulting node and inspect it for spacing, clipping, text fit, and alternating module backgrounds.
+- 使用 Pencil MCP 工具创建宽度为 1920 的页面画板。
+- 模块、卡片、表格、FAQ 行和 CTA 区块优先采用可复用的自动布局框架。
+- 沿用与 Figma 相同的设计令牌和页面布局模式。
+- 生成后对结果节点截图，检查间距、裁切、文字适配和模块背景色交替情况。
 
-## Validation Checklist
+## 验收清单
 
-Before finalizing, verify:
+定稿前确认以下各项。
 
-- Page width is 1920 and main content width is 1320.
-- Sections alternate #FFFFFF and #F4F7FC, starting with white by default.
-- No non-allowed font sizes, radii, text opacities, or module backgrounds are used.
-- All spacing and dimensions are integers and multiples of 4 where applicable.
-- Text line-height follows single-line vs multi-line rules.
-- Cards use only 16 or 24 padding as appropriate.
-- Buttons use #2864D7 and radius 8 unless a confirmed exception exists.
-- The visual hierarchy supports the supplied message and primary action.
-- No text is clipped, vertically stacked by accident, or hidden by fixed-height containers.
-- Auto-layout remains stable with the actual Chinese copy length used in the design.
-- Tables, cards, FAQs, and CTA groups still read cleanly at full-page zoom without manual guessing.
-- No copy appears that was not provided by the user.
-- No module begins with an unsolicited top tag/eyebrow.
-- Module title and subtitle are center-aligned and separated by exactly 16px unless the brief explicitly says otherwise.
-- In each row of peer cards, card dimensions are normalized to the largest card in that row.
-- In each table row, cell dimensions are normalized to the largest cell in that row unless a role-based width rule explicitly overrides width.
-- FAQ item cards use #F6F6F6 fill and no stroke.
-- FAQ item cards are separated by 48px vertical spacing.
+- 页面宽度为 1920，主内容宽度为 1320。
+- 各模块交替使用 #FFFFFF 和 #F4F7FC，默认从白色开始。
+- 字号、圆角半径、文字不透明度和模块背景均在允许范围内。
+- 所有间距和尺寸均为整数，需要按 4 的倍数设置的项目也都符合要求。
+- 文字行高分别符合单行和多行规则。
+- 卡片内边距按大小仅使用 16 或 24。
+- 除非有已确认的例外，否则按钮使用 #2864D7，圆角半径为 8。
+- 视觉层级能够突出所提供的信息和主要操作。
+- 文字没有被裁切、意外竖向堆叠或被固定高度的容器遮挡。
+- 使用设计稿中的实际中文文案长度时，自动布局仍然稳定。
+- 缩放到可查看整页时，表格、卡片、FAQ 和 CTA 组仍然清晰易读，无须靠猜测辨认。
+- 所有文案均由用户提供。
+- 各模块开头没有擅自添加的顶部标签或眉题。
+- 除非需求明确另有规定，否则模块标题和副标题居中对齐，间距恰好为 16px。
+- 每行同级卡片的尺寸均按该行最大的卡片统一。
+- 每行表格单元格的尺寸均按该行最大的单元格统一，除非明确规定按用途设置不同宽度。
+- FAQ 条目卡片使用 #F6F6F6 填充，无描边。
+- FAQ 条目卡片的垂直间距为 48px。

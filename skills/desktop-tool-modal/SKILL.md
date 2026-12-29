@@ -3,11 +3,11 @@ name: desktop-tool-modal
 description: "设计深色桌面工具弹窗，在 Figma 中组织标题、配置项、操作区及不同控件状态。"
 ---
 
-# PC Tool Modal Design
+# PC 工具类弹窗设计
 
-Use this skill for all `PC 工具类弹窗` design work.
+设计任何 `PC 工具类弹窗` 时都使用本技能。
 
-This skill is for Figma output, especially when creating or iterating:
+本技能用于交付 Figma 设计稿，尤其适合新建或迭代以下界面。
 
 - PC 游戏工具弹窗
 - PC 影音工具弹窗
@@ -15,363 +15,363 @@ This skill is for Figma output, especially when creating or iterating:
 - 桌面端功能配置弹窗
 - 左侧配置 + 右侧操作区的工具面板
 
-If the user asks for a different visual system, follow the user. Otherwise this skill is the default for desktop utility dialogs.
-
-## Core Rules
-
-- The popup must be placed on a canvas sized `1920 x 1080`.
-- The canvas background color must be `#959595`.
-- The popup must be horizontally and vertically centered on that canvas unless the user explicitly asks for a different presentation layout.
-- Modal width is always `718`.
-- Modal height is adaptive, with a minimum height of `400`.
-- The popup shell background color is `#202634`.
-- The popup shell corner radius is `16`.
-- The top background image is fixed, not optional, unless the user explicitly asks for a different top structure.
-- The top background image area is fixed at `718 x 298`.
-- Use the bundled background asset `assets/hero/header.svg` as the default top image for this visual system unless the user provides another specific image.
-- Scale the header to cover the top area. Do not invent a different scaling or cropping rule per popup.
-- A gradient overlay rectangle must be placed above the background image with the same `718 x 298` size and top-left origin.
-- The top overlay uses this radial gradient reference: `radial-gradient(112% 110% at 96% -20%, rgba(32, 38, 52, 0.38) 0%, #202634 100%)`.
-- The top overlay border radius must be `16 16 0 0`.
-- Modal inner padding is always `36` on top, right, bottom, and left unless the user explicitly overrides it.
-- When content height exceeds `600`, keep the outer modal structure stable and enable an internal scroll area for the main content region.
-- Use `Noto Sans SC` by default.
-- Font sizes are restricted to `12 / 14 / 16 / 18 / 20 / 24`.
-- All spacing, padding, gaps, offsets, radii, and component dimensions should use multiples of `4` unless an existing component token already defines the size.
-- Text must use `Auto layout` containers. Do not place editable copy in fixed-height text frames.
-- Text height should usually be adaptive. Use the font's default line height unless there is a clear reason not to.
-- In the target design file, the popup should be built by reusing the designated Figma components whenever they are available, instead of redrawing equivalent structures from scratch.
-- When generating UI in Figma, always search the current Figma file's component library first.
-- Prefer calling and reusing existing Figma components before generating any new UI structure.
-- Only generate new UI when no suitable component exists in the current Figma file's component library.
-
-## Fonts
+用户指定了其他视觉体系时，按用户要求执行。其余情况下，桌面工具弹窗默认遵循本技能。
+
+## 核心规则
+
+- 弹窗必须放在 `1920 x 1080` 的画布上。
+- 画布背景色必须为 `#959595`。
+- 除非用户明确要求采用其他展示布局，否则弹窗必须在画布上水平、垂直居中。
+- 弹窗宽度始终固定为 `718`。
+- 弹窗高度自适应，最小高度为 `400`。
+- 弹窗外框的背景色为 `#202634`。
+- 弹窗外框的圆角半径为 `16`。
+- 除非用户明确要求改变顶部结构，否则顶部背景图是固定的必备元素。
+- 顶部背景图区域固定为 `718 x 298`。
+- 除非用户另行指定图片，否则本视觉体系默认使用随附的 `assets/hero/header.svg` 作为顶部背景图。
+- 等比缩放头图，使其铺满顶部区域。不得为不同弹窗另设缩放或裁切规则。
+- 必须在背景图上方叠加一个矩形渐变蒙层，与背景图共用左上角原点，尺寸同为 `718 x 298`。
+- 顶部蒙层采用径向渐变 `radial-gradient(112% 110% at 96% -20%, rgba(32, 38, 52, 0.38) 0%, #202634 100%)`。
+- 顶部蒙层的圆角半径必须为 `16 16 0 0`。
+- 除非用户明确指定其他值，否则弹窗上、右、下、左四边的内边距始终为 `36`。
+- 内容高度超过 `600` 时，保持弹窗外层结构稳定，让主内容区单独滚动。
+- 默认使用 `Noto Sans SC`。
+- 字号仅限 `12 / 14 / 16 / 18 / 20 / 24`。
+- 除非已有组件的设计令牌明确规定了尺寸，否则所有间距、内边距、间隙、偏移量、圆角半径和组件尺寸均应为 `4` 的倍数。
+- 文字必须放在 `Auto layout` 容器中。不得将可编辑文案放入固定高度的文本框。
+- 文字高度通常应自适应。除非有明确理由，否则使用字体的默认行高。
+- 在目标设计文件中搭建弹窗时，只要指定的 Figma 组件可用，就应复用，避免从头绘制等效结构。
+- 在 Figma 中生成 UI 时，始终先检索当前 Figma 文件的组件库。
+- 生成任何新 UI 结构前，优先调用并复用已有的 Figma 组件。
+- 仅当当前 Figma 文件的组件库中没有合适的组件时，才生成新 UI。
+
+## 字体
 
-Use Noto Sans SC if installed or an available sans-serif with complete glyph coverage. Check weights in the design tool. No fonts are bundled.
-
-## Color System
-
-- Primary color: `#16B982`
-- Primary hover color: `#35CE96`
-- Error color: `#EF525D`
+已安装 Noto Sans SC 时使用该字体，否则选用能完整覆盖所需字形的可用无衬线字体。在设计工具中核对字重。本技能不附带字体。
+
+## 色彩体系
+
+- 主色为 `#16B982`
+- 主色悬停态为 `#35CE96`
+- 错误色为 `#EF525D`
 
-### Text opacity systems
+### 文字不透明度体系
 
-Use different text systems by background type:
+根据背景类型选择文字体系。
 
-- On dark modal surfaces, default to white text opacity steps: `100% / 80% / 60% / 30% / 10%`
-- On light surfaces, use black text opacity steps: `100% / 80% / 60% / 30% / 5%`
+- 深色弹窗表面默认使用白色文字，不透明度分为 `100% / 80% / 60% / 30% / 10%`
+- 浅色表面使用黑色文字，不透明度分为 `100% / 80% / 60% / 30% / 5%`
 
-General priority guidance:
+各层级通常按以下优先级使用。
 
-- Highest emphasis: `100%`
-- Important secondary content: `80%`
-- Regular supporting content: `60%`
-- Weak hint text or separators: `30%`
-- Very soft disabled/background hint: `10%` for white system, `5%` for black system
+- 最需强调的内容用 `100%`
+- 重要的次级内容用 `80%`
+- 常规辅助内容用 `60%`
+- 弱提示文字或分隔线用 `30%`
+- 极弱的禁用态或背景提示在白色体系中用 `10%`，在黑色体系中用 `5%`
 
-## Popup Structure Template
+## 弹窗结构模板
 
-Unless the user asks for a different layout, build tool popups in this order:
+除非用户要求其他布局，否则按以下顺序搭建工具弹窗。
 
-1. Top area
-2. Main content area
-3. Footer/source area
+1. 顶部区
+2. 主内容区
+3. 底部说明与来源区
 
-### 1. Top area
+### 1. 顶部区
 
-Default structure:
+默认结构如下。
 
-- Game or product label
-- Tool title
-- Optional VIP switch/tag
-- Optional subtitle/description
-- Top-right utility controls with at least a close icon
+- 游戏或产品标签
+- 工具标题
+- 可选的 VIP 开关或标签
+- 可选的副标题或说明
+- 右上角辅助控件，至少包含关闭图标
 
-Top area should feel compact and information-dense, not marketing-like.
-Do not treat the top area as an open composition area. It should follow the title layout below.
-The title region is fixed to a left-aligned information block.
-The left-aligned title block should keep this reading order:
+顶部区应紧凑、信息密度高，避免营销感。
+顶部区须遵循下述标题布局，不得自由编排。
+标题区固定为左对齐的信息块。
+左对齐的标题块应保持以下阅读顺序。
 
-1. Game or product label
-2. Tool title
-3. Optional VIP tag or switch
-4. Optional subtitle/description
+1. 游戏或产品标签
+2. 工具标题
+3. 可选的 VIP 标签或开关
+4. 可选的副标题或说明
 
-The title block should sit on top of the fixed background image and gradient overlay, using the popup's standard `36` edge inset.
-The top-right utility controls remain right-aligned within the same top region.
-The only guaranteed required control is `close`. Other controls such as help and minimize are optional and should be added only when needed by the scenario.
-Do not center the title group and do not spread the title elements into a poster-like composition.
+标题块应叠放在固定背景图和渐变蒙层上方，沿用弹窗标准的 `36` 边缘内缩距离。
+右上角辅助控件在同一顶部区域内保持右对齐。
+唯一必备的控件是关闭按钮（`close`）。帮助、最小化等其他控件均为可选项，仅在场景需要时添加。
+标题组不得居中，也不得将标题元素分散排列成海报式构图。
 
-### Top Hero Rules
+### 顶部主视觉规则
 
-- The top hero area is a fixed visual module, not a flexible banner.
-- The popup shell itself uses background `#202634`.
-- The popup shell uses overall corner radius `16`.
-- Base image: `assets/hero/header.svg`
-- Image size: `718 x 298`
-- Image position: `x=0, y=0`
-- Overlay size: `718 x 298`
-- Overlay position: `x=0, y=0`
-- Overlay gradient: `radial-gradient(112% 110% at 96% -20%, rgba(32, 38, 52, 0.38) 0%, #202634 100%)`
-- Overlay corner radius: `16 16 0 0`
-- The visible title content sits above the overlay and stays left-aligned.
-- The background image is a visual layer only. It must not push down or otherwise affect the layout flow of the title bar and content area.
-- The title bar and the main content area should be laid out as normal popup content on top of the visual background, not below a reserved image block.
-- The vertical spacing between the title bar and the main content area is fixed at `24`.
-- Do not reserve a large empty image-only block between the title bar and the content area unless the user explicitly asks for a hero-gap layout.
+- 顶部主视觉是固定的视觉模块，不得当作可灵活调整的横幅。
+- 弹窗外框本身的背景色为 `#202634`。
+- 弹窗外框整体的圆角半径为 `16`。
+- 底图为 `assets/hero/header.svg`
+- 图片尺寸为 `718 x 298`
+- 图片位置为 `x=0, y=0`
+- 蒙层尺寸为 `718 x 298`
+- 蒙层位置为 `x=0, y=0`
+- 蒙层渐变为 `radial-gradient(112% 110% at 96% -20%, rgba(32, 38, 52, 0.38) 0%, #202634 100%)`
+- 蒙层圆角半径为 `16 16 0 0`
+- 可见的标题内容位于蒙层上方，保持左对齐。
+- 背景图只作视觉层使用，不得向下挤压标题栏和内容区，也不得以其他方式干扰二者的布局。
+- 标题栏和主内容区应按常规弹窗的方式排布在视觉背景上方，不得另留图片区块再将内容排在下方。
+- 标题栏与主内容区的垂直间距固定为 `24`。
+- 除非用户明确要求在主视觉处留出间隔，否则不得在标题栏与内容区之间预留大块仅展示图片的空白区域。
 
-### 2. Main content area
+### 2. 主内容区
 
-Default structure:
+默认结构如下。
 
-- Left side: configuration items, selectors, text inputs, state rows
-- Right side: primary action zone, compact controls, button group, slider, mini-form, switch, or image preview
+- 左侧放置配置项、选择器、文本输入框和状态行
+- 右侧放置主操作区、紧凑型控件、按钮组、滑块、小型表单、开关或图片预览
 
-Use the existing pattern when possible:
+尽量沿用已有布局模式。
 
-- Left rows are the content backbone
-- Right side is for the action or result of that row
-- If a preview/image area is used, its height is customizable. Do not force it into a single fixed-height preview module.
+- 以左侧各行为内容主体
+- 右侧展示对应行的操作或结果
+- 如设有预览区或图片区，高度可自定义。不得强制套用统一的固定高度预览模块。
 
-### 3. Footer/source area
+### 3. 底部说明与来源区
 
-Use a light, low-priority source or attribution line at the bottom.
+在底部用一行视觉较轻、优先级较低的文字标明来源或署名。
 
-Typical content:
+常见内容包括以下几项。
 
-- Third-party source
-- Provider attribution
-- Optional help tooltip entry
+- 第三方来源
+- 提供方署名
+- 可选的帮助提示入口
 
-Footer component rule:
+底部组件遵循以下规则。
 
-- If the current Figma spec provides a dedicated bottom explanation/source component, prefer reusing that component.
-- This footer explanation component is bottom-aligned with the popup shell itself.
-- It is a special layout exception and is not constrained by the standard `36` bottom inner padding.
-- In other words, the main content area follows the `36` padding shell, but the footer explanation bar can sit flush with the popup bottom edge.
-- Do not push this footer explanation component upward just to preserve the standard bottom padding.
+- 如果当前 Figma 规范提供专用的底部说明或来源组件，优先复用该组件。
+- 底部说明组件与弹窗外框底边对齐。
+- 这是布局上的特例，不受标准底部内边距 `36` 的限制。
+- 也就是说，主内容区遵循 `36` 的内边距规范，底部说明栏可直接贴齐弹窗底边。
+- 不得为了保留标准底部内边距而将底部说明组件上移。
 
-## Component Rules
+## 组件规则
 
-Component rules are strong defaults. Reuse the existing component variants in Figma whenever available.
+默认应严格遵循组件规则。只要 Figma 中有可用的组件变体，就应复用。
 
-### Buttons
+### 按钮
 
-Allowed sizes:
+允许使用以下尺寸。
 
-- Large: height `40`, min width `88`
-- Medium: height `32`, min width `72`
-- Small: height `22`, min width `56`
+- 大号高度为 `40`，最小宽度为 `88`
+- 中号高度为 `32`，最小宽度为 `72`
+- 小号高度为 `22`，最小宽度为 `56`
 
-Allowed button types:
+允许使用以下按钮类型。
 
-- Primary
-- Secondary
-- Primary outline
-- Primary light
+- 主按钮
+- 次按钮
+- 主色描边按钮
+- 主色浅底按钮
 
-Rules:
+遵循以下规则。
 
-- Button height is fixed by size token
-- Width is content-driven, but never smaller than the min width
-- Keep button labels centered
-- Disabled states must visibly reduce contrast
-- Hover states must use the defined hover treatment, not ad hoc color changes
+- 按钮高度由尺寸令牌固定
+- 宽度随内容调整，始终不得小于最小宽度
+- 按钮文字保持居中
+- 禁用态必须明显降低对比度
+- 悬停态必须使用既定样式，不得随意改色
 
-### Inputs
+### 输入框
 
-Large input:
+大号输入框采用以下尺寸。
 
-- Height `40`
-- Min/default width `280`
-- Width can expand with content or layout need
+- 高度为 `40`
+- 最小宽度和默认宽度均为 `280`
+- 宽度可根据内容或布局需要增加
 
-Small input:
+小号输入框采用以下尺寸。
 
-- Height `32`
-- Min/default width `65`
-- Width can expand with content or layout need
+- 高度为 `32`
+- 最小宽度和默认宽度均为 `65`
+- 宽度可根据内容或布局需要增加
 
-Input states:
+输入框有以下状态。
 
-- Normal
-- Hover
-- Active
-- Error
-- Disabled
+- 常规
+- 悬停
+- 激活
+- 错误
+- 禁用
 
-Rules:
+遵循以下规则。
 
-- Do not hardcode text into fixed-height wrappers
-- If helper or error text exists, keep the input and the helper text in one vertical auto-layout group
-- Error messaging uses `#EF525D`
+- 不得将文字写死在固定高度的容器中
+- 如有辅助文字或错误提示，将输入框与提示文字放入同一个纵向自动布局组
+- 错误提示使用 `#EF525D`
 
-### Tabs
+### 选项卡
 
-Use compact desktop tabs.
+使用紧凑的桌面端选项卡。
 
-Rules:
+遵循以下规则。
 
-- Active state must be obvious
-- Keep labels concise
-- Use the selected accent for the active underline and keep label positions stable on hover.
+- 选中态必须清晰可辨
+- 标签文字保持简洁
+- 选中态下划线使用选定的强调色，悬停时标签位置保持不变。
 
-### Selection Controls
+### 选择类控件
 
-Applies to:
+适用于以下控件。
 
-- Checkbox
-- Radio
-- Multi-select chips
-- Switch
-- VIP switch
+- 复选框
+- 单选按钮
+- 多选标签
+- 开关
+- VIP 开关
 
-Rules:
+遵循以下规则。
 
-- Use the existing green accent for active states
-- Disabled states must reduce contrast, not just remove fills
-- Keep hit areas visually compact but usable
+- 激活态沿用已有的绿色强调色
+- 禁用态必须降低对比度，仅去掉填充色还不够
+- 点击区域在视觉上应紧凑，同时确保易于操作
 
-### Progress / Slider / Drawer
+### 进度条 / 滑块 / 抽屉
 
-Keep the controls compact.
+控件应保持紧凑。
 
-- Slim
-- Functional
-- Minimal ornament
-- Clear active contrast
+- 外形纤细
+- 注重功能
+- 尽量减少装饰
+- 激活态对比清晰
 
-Do not style these like consumer marketing widgets.
+避免采用面向消费者的营销类控件样式。
 
-## List Row Pattern
+## 列表行模式
 
-When building tool rows, prefer these left-side item types:
+搭建工具列表行时，左侧优先采用以下内容形式。
 
-- Single line with icon
-- Single line without icon
-- Double line without icon
-- Double line with icon
+- 带图标的单行文字
+- 不带图标的单行文字
+- 不带图标的双行文字
+- 带图标的双行文字
 
-And these right-side content types:
+右侧优先采用以下内容形式。
 
-- Button
-- Button plus slider
-- Icon action
-- Small input
-- Switch
-- Shortcut plus switch
+- 按钮
+- 按钮加滑块
+- 图标操作按钮
+- 小号输入框
+- 开关
+- 快捷键加开关
 
-This row grammar should stay consistent across tools so different popups feel like one family.
+不同工具应沿用一致的行布局规则，使各个弹窗具有统一的视觉风格。
 
-## Layout Behavior
+## 布局行为
 
-- Presentation canvas size is `1920 x 1080`
-- Presentation canvas background is `#959595`
-- The popup is centered on the presentation canvas by default
-- Modal outer width stays fixed at `718`
-- Outer shell should not stretch wider for convenience
-- Structural inner padding is `36` on all four sides
-- Vertical spacing between the title bar and the content area is `24`
-- Main body can grow vertically until `600`
-- After that, switch the content region to internal scrolling
-- Preserve header and footer readability when scrolling is enabled
-- Internal spacing between rows, helper text, and controls must still follow the `4px` grid inside the `36` padding shell
-- Footer explanation/source components are a deliberate exception to the `36` bottom padding rule and may align directly to the popup bottom edge
+- 展示画布尺寸为 `1920 x 1080`
+- 展示画布背景色为 `#959595`
+- 弹窗默认在展示画布上居中
+- 弹窗外宽固定为 `718`
+- 不得为图方便而拉宽弹窗外框
+- 结构层的四边内边距均为 `36`
+- 标题栏与内容区的垂直间距为 `24`
+- 主体可随内容纵向增高至 `600`
+- 超过后，切换为内容区单独滚动
+- 启用滚动后，顶部和底部仍须清晰可读
+- 各行、辅助文字和控件之间的间距仍须遵循 `4px` 网格，布局范围以外框 `36` 的内边距为界
+- 底部说明或来源组件属于例外，不受 `36` 底部内边距的限制，可直接对齐弹窗底边
 
-## Figma Construction Rules
+## Figma 搭建规则
 
-When writing to Figma:
+写入 Figma 时遵循以下规则。
 
-- Search the current Figma file for suitable components first
-- Prefer calling existing Figma library components before creating new UI
-- Only create new structures after confirming there is no suitable reusable component in the current file
-- Prefer `Auto layout` for the popup shell and for nearly all internal UI structures
-- Use plain `Frame` only when there is a clear structural reason and `Auto layout` would be inappropriate
-- In normal popup generation, default to `Auto layout` first and treat non-auto-layout `Frame` as the exception
-- Use auto layout for text-bearing structures by default
-- Use `Hug contents` for text groups, labels, helper text, and content-driven controls
-- Use fixed width only where the system explicitly requires it, such as modal shell width, table-like alignment, or anchored action areas
-- Avoid fixed text heights
-- Prefer reusable components or instances over one-off redraws
-- Reuse the title bar, utility controls, overlay and list row if available. Otherwise build editable equivalents.
-- The right-side image/preview area may use a custom height as needed by the popup content.
+- 先在当前 Figma 文件中搜索合适的组件
+- 优先调用 Figma 组件库中已有的组件，再考虑创建新 UI
+- 仅在确认当前文件没有合适的可复用组件后，才创建新结构
+- 弹窗外框及几乎所有内层 UI 结构均优先使用 `Auto layout`
+- 普通 `Frame` 仅限于结构上有明确需要且不适合使用 `Auto layout` 的情况
+- 常规弹窗默认优先使用 `Auto layout`，仅在例外情况下使用未启用自动布局的 `Frame`
+- 承载文字的结构默认使用自动布局
+- 文本组、标签、辅助文字及尺寸随内容变化的控件使用 `Hug contents`
+- 仅在规范明确要求的地方使用固定宽度，例如弹窗外框、需要按表格方式对齐的区域或锚定的操作区
+- 避免固定文字高度
+- 优先使用可复用组件或实例，避免一次性重绘
+- 有可用的标题栏、辅助控件、蒙层和列表行时直接复用。缺少时搭建可编辑的等效结构。
+- 右侧图片或预览区可根据弹窗内容自定义高度。
 
-## Validation Order
+## 验收顺序
 
-After generating a popup in Figma, validate it in this order:
+在 Figma 中生成弹窗后，按以下顺序验收。
 
-1. First, check the finished Figma nodes and component usage against this skill rule-by-rule
-2. Then, use a screenshot for final visual confirmation
+1. 先对照本技能逐条检查完成的 Figma 节点和组件使用情况
+2. 再用截图做最终视觉确认
 
-### Structural validation first
+### 先验收结构
 
-Before relying on screenshots, inspect the actual Figma node structure and properties to confirm:
+查看截图前，先检查 Figma 节点的实际结构和属性，确认以下各项。
 
-- The popup is on a `1920 x 1080` canvas
-- The canvas background is `#959595`
-- The popup is centered on that canvas
-- The popup shell background is `#202634`
-- The popup shell corner radius is `16`
-- The background image, overlay, title block, and row structures follow the required component reuse rules
-- Existing Figma components were reused before generating new UI
-- `Auto layout` was used by default
-- Plain `Frame` was only used where structurally necessary
-- Spacing, sizing, and component usage follow this skill's hard rules
+- 弹窗位于 `1920 x 1080` 的画布上
+- 画布背景色为 `#959595`
+- 弹窗在画布上居中
+- 弹窗外框背景色为 `#202634`
+- 弹窗外框的圆角半径为 `16`
+- 背景图、蒙层、标题块及列表行结构符合规定的组件复用规则
+- 生成新 UI 前已优先复用现有 Figma 组件
+- 默认使用了 `Auto layout`
+- 仅在结构确有需要时使用了普通 `Frame`
+- 间距、尺寸及组件使用符合本技能的硬性规则
 
-### Screenshot second
+### 再检查截图
 
-After the structural check passes, use a screenshot to confirm:
+结构检查通过后，用截图确认以下各项。
 
-- Visual alignment
-- Cropping and clipping
-- Spacing rhythm
-- Obvious rendering issues
-- Final overall appearance
+- 视觉对齐
+- 裁切与内容截断情况
+- 间距节奏
+- 有无明显渲染问题
+- 最终整体观感
 
-Do not use screenshot-only checking as the primary validation method when the rule can be verified directly from Figma nodes and component usage.
+凡是能直接通过 Figma 节点和组件使用情况验证的规则，都不得以单看截图作为主要验收方式。
 
-## Design Tone
+## 设计基调
 
-The visual tone should feel:
+视觉风格应具备以下特征。
 
-- Desktop-native
-- Utility-first
-- Compact
-- Professional
-- Slightly game/tool flavored when appropriate
+- 符合桌面端原生体验
+- 功能优先
+- 紧凑
+- 专业
+- 场景合适时略带游戏或工具风格
 
-Avoid:
+避免以下做法。
 
-- Large marketing hero sections
-- Airy SaaS landing-page spacing
-- Overly rounded toy-like controls
-- Bright multicolor decoration
-- Mobile-app style layouts
+- 大面积营销主视觉
+- SaaS 落地页式的大量留白
+- 过度圆润、像玩具的控件
+- 鲜艳的多色装饰
+- 移动应用式布局
 
-## Default Workflow
+## 默认工作流程
 
-When using this skill:
+使用本技能时按以下步骤操作。
 
-1. Inspect the target file and any supplied examples. Use the bundled defaults for a blank file.
-2. Reuse existing component variants where possible.
-3. Build the popup with the standard structure: top, main content, footer.
-4. Apply strict size tokens, 4px spacing, and allowed typography only.
-5. Ensure text containers are editable with auto layout and adaptive height.
-6. If content is long, prefer internal scroll after `600` height instead of growing the modal indefinitely.
-7. Before finishing, self-check against the rules below.
+1. 检查目标文件和用户提供的示例。若文件为空，使用随附的默认设置。
+2. 尽可能复用已有的组件变体。
+3. 按顶部、主内容、底部的标准结构搭建弹窗。
+4. 严格使用规定的尺寸令牌、4px 间距规范和允许的排版样式。
+5. 确保文字容器可编辑，采用自动布局且高度自适应。
+6. 内容较长时，高度超过 `600` 后优先让内容区单独滚动，避免弹窗无限增高。
+7. 结束前按下列规则自检。
 
-## Final Self-Check
+## 最终自检
 
-- Width is exactly `718`
-- Height is adaptive and at least `400`
-- Internal scroll is used when content exceeds `600`
-- Font is `Noto Sans SC or the selected fallback`
-- Font sizes only use `12 / 14 / 16 / 18 / 20 / 24`
-- Primary green and hover green are correct
-- Error color is `#EF525D`
-- Text opacity system matches dark or light background correctly
-- Spacing uses multiples of `4`
-- Text is in auto-layout structures, not fixed-height text frames
-- Buttons and inputs use fixed height + minimum width + content-driven width
-- Structure follows the popup template unless user requested otherwise
+- 宽度恰好为 `718`
+- 高度自适应，且不低于 `400`
+- 内容高度超过 `600` 时使用内容区滚动
+- 字体为 `Noto Sans SC` 或已选定的备用字体
+- 字号仅使用 `12 / 14 / 16 / 18 / 20 / 24`
+- 默认态和悬停态使用的两种绿色均正确
+- 错误色为 `#EF525D`
+- 文字不透明度体系与深色或浅色背景正确匹配
+- 间距为 `4` 的倍数
+- 文字置于自动布局结构中，不使用固定高度的文本框
+- 按钮和输入框采用固定高度、最小宽度和随内容调整的宽度
+- 除非用户另有要求，否则结构符合弹窗模板

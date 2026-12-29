@@ -5,78 +5,78 @@ description: "通过三轮中文问答确定形象、参考和配色，生成三
 
 # 问答式声音头像
 
-Use the three-question wizard below. After the answers, generate one batch of three avatars.
+按下述三问流程引导用户作答。用户答完后，一次生成三张头像。
 
-## Choose the framing before writing a prompt
+## 先确定构图，再编写提示词
 
-Classify each request or spreadsheet row by what the user wants the icon to represent. Explicit intent takes priority. In mixed tables, use the module and description alongside the name.
+根据用户希望图标表现的内容，对每条请求或电子表格的每一行分别归类。用户明确表达的意图优先。处理混合类型的表格时，结合名称、所属模块及描述判断。
 
-- **Sound effect (`sfx`)** — depict an audible event, including laughter or thunder. Read [sound effects](references/sound-effects.md). Use the entire sound motif, without the portrait crop or shoulder rules.
-- **Portrait (`bust`)** — a voice persona or character. For example, a drummer is a portrait and a drumbeat is an effect.
-- **Standalone object (`object`)** — retain the existing object mode for other objects with no sound-effect intent. For a mixed list, never select one layout for the whole file. Ask only if the intended subject is genuinely unresolved.
+- **音效（`sfx`）** — 表现能听见的事件，例如笑声或雷声。阅读 [sound-effects.md](references/sound-effects.md)。完整呈现代表声音的图形，不套用人像裁切或肩部规则。
+- **半身人像（`bust`）** — 表现声音人设或角色。例如，鼓手归为人像，鼓声归为音效。
+- **独立物品（`object`）** — 对于没有音效表达意图的其他物品，沿用现有的物品模式。对于混合列表，绝不能给整份文件套用同一种布局。只有确实无法确定要表现的主体时才提问。
 
-## Illustration style
+## 插画风格
 
-Use one cohesive two-dimensional pop sticker style. Keep the outer contour smooth and round, with a dark ink outline, large color blocks, two-tone hard cel shading, and a few crisp highlights. Use two saturated candy colors and one quieter accent. Simplify hair and accessories into readable masses. Avoid photographic or glossy 3D rendering, excess detail, letters, logos and scene backgrounds. Use the supplied gradient for the background. References supplied by the user guide appearance only.
+统一采用二维波普贴纸风格。外轮廓流畅圆润，使用深墨色描边、大色块、双色硬边赛璐璐着色和少量利落的高光。选用两种高饱和糖果色，搭配一种较柔和的点缀色。把头发和配饰概括成易辨认的块面。避免照片质感、亮面 3D 渲染、过多细节、字母、标志和场景背景。背景使用随附的渐变图。用户提供的参考图仅用于指导外观。
 
-## Non-Negotiable Output Contract
+## 必须满足的输出要求
 
-Every delivered avatar must be:
+交付的每张头像均须满足以下条件。
 
-- A `256 x 256` square PNG (`hasAlpha: no`, fully opaque).
-- Placed on the **exact standardized deep blue-teal gradient backdrop** (`assets/avatar-bg-gradient.png`: pure black `#000000` at the top smoothly transitioning into a soft dark cyan-teal glow `#18495B` centered at the bottom edge). **Never use a plain `#000000` solid black background**, and never let different avatars have inconsistent background colors or glow positions. Do not output transparent corners or a circular mask; the host application applies its own circular mask.
-- Free of text, numbering, logos, watermarks, borders, and extra characters.
-- Saved as three independent files, never as a contact sheet or collage.
+- 输出为 `256 x 256` 的方形 PNG（`hasAlpha: no`，完全不透明）。
+- 使用**完全一致的标准深蓝绿色渐变背景**（`assets/avatar-bg-gradient.png`，从顶部的纯黑色 `#000000` 平滑过渡至底边中央柔和的深青绿色光晕 `#18495B`）。**禁止使用纯黑色 `#000000` 作为单色背景**，各头像的背景颜色和光晕位置绝不能有差异。不得输出透明边角或圆形蒙版，宿主应用会自行应用圆形蒙版。
+- 不含文字、编号、标志、水印、边框或额外角色。
+- 保存为三个独立文件，绝不拼成缩略图总览或拼贴图。
 
-### Portrait Framing, Proportion & Alignment Rules (bust only)
+### 人像构图、比例与对齐规则（仅适用于 bust）
 
-1. **Consistent Head Proportion (头部占比高度统一):** Across all human/character avatars, keep the head proportion strictly uniform and bold: the head (face + hair/main headwear) must occupy roughly **68%–74% of the total canvas height**, filling the circular frame generously and punchily at small UI sizes (neither tiny with excessive empty margin nor clipped by the circular edge).
-2. **Exact Horizontal Centering & Visual Center (严格水平居中 + 视觉中心对齐):** Every character or object MUST be **strictly horizontally centered** (`center X = 50%` of canvas width), with the head/face centered squarely in the visual center of the frame (around 45%–50% vertically). Never allow off-center left/right drift or vertical imbalance.
-3. **Bottom-Flush Extension & Uniform Neck/Shoulder Exposure (底部贴底延展 + 颈肩露出量统一):**
-   - For all human/character busts, the bottom content (neck, collar, upper shoulders) MUST **extend seamlessly all the way to the very bottom edge of the square (`y = 100%`)** with **zero gap, zero empty strip, and zero horizontal/curved/floating cutout** so the host's circular mask never reveals an awkward clipped bar at the bottom.
-   - Keep neck and shoulder exposure **strictly uniform across every character**: show only a compact, consistent upper-collar / upper-shoulder band (**~18%–22% of canvas height at the bottom**). Never let one avatar show only a neck while another shows full shoulders, chest, and upper arms.
-   - Reserve **4%–6% unobstructed top margin** (`10–15 px` at 256 px) above the highest hair/headwear point and **6%–10% unobstructed side margins** on left and right so the full head, ears, and headwear stay safely inside the host's circular crop while keeping the face large and impactful.
-4. **Standardized Gradient Backdrop (统一渐变底板):** Every final avatar MUST sit on the exact same bundled `assets/avatar-bg-gradient.png` backdrop.
+1. **头部占比高度统一。** 所有人物和角色头像的头部占比必须严格一致，头部要突出。头部（面部加头发或主要头饰）须占**画布总高度的约 68%–74%**，使头像在小尺寸 UI 的圆形框内依然饱满醒目，既不能因头部过小而留白过多，也不能被圆形边缘裁掉。
+2. **严格水平居中，视觉中心对齐。** 每个人物或物品都必须**严格水平居中**（以画布宽度为基准，`center X = 50%`），头部或面部中心正对画面的视觉中心（垂直方向约 45%–50% 处）。禁止左右偏移或上下失衡。
+3. **底部贴底延展，颈肩露出量统一。**
+   - 所有人物或角色半身像的底部内容（颈部、衣领、肩部上缘）必须**无缝延展至方形画布的最底边（`y = 100%`）**，**不留间隙、不留空条，不得出现水平、弧形或悬空的裁切缺口**，以免宿主应用套用圆形蒙版后底部出现突兀的截断条。
+   - 颈肩露出量须**在所有角色之间严格一致**。仅露出紧凑且高度一致的一小段衣领上部和肩部上缘（**位于底部，约占画布高度的 18%–22%**）。不得有的头像只露出脖子，有的却露出整个肩部、胸部和上臂。
+   - 在头发或头饰最高点上方留出 **4%–6% 的净空**（即 `10–15 px`，按 256 px 画布计算），左右两侧各留出 **6%–10% 的净空**，确保整个头部、耳朵和头饰都在宿主应用的圆形裁切范围内，同时让面部足够大且醒目。
+4. **统一渐变底板。** 每张成品头像都必须使用随附的同一张 `assets/avatar-bg-gradient.png` 作为背景。
 
-## Three-Question Wizard
+## 三问引导流程
 
-Always read [the wizard](references/wizard.md) before the first question. Ask exactly one question per turn and do not generate during questions 1 through 2. After the user answers question 3, create the three independent base files in that same turn.
+提出第一个问题前，务必先阅读[问答指南](references/wizard.md)。每轮只问一个问题，第 1 至第 2 问期间不得生成图片。用户回答第 3 问后，须在同一轮创建三个独立的基础文件。
 
-The three questions are fixed:
+三个问题的内容固定如下。
 
-1. Subject type and identity: real person plus name/nickname; game character plus character and game name; anime character plus character and anime name; object name; sound effect name or a specific other concept.
-2. Reference image: none or appearance reference (inspect every uploaded reference before continuing; always keep the locked house art style).
-3. Optional extra brief: voice persona, emotion, colors, clothing/materials, signature details, and things to avoid. The user may leave this blank.
+1. 主体类型与身份。真人提供姓名或昵称，游戏角色提供角色名和游戏名，动漫角色提供角色名和动漫名，物品提供物品名称，音效提供音效名称，其他概念需具体说明。
+2. 参考图。可以不提供，也可以提供外观参考图。继续前须逐张查看所有上传的参考图，始终保持已确定的统一画风。
+3. 可选的补充要求。包括声音人设、情绪、配色、服装或材质、标志性细节及要避免的内容。用户可以留空。
 
-For effects, keep the same audible event across the batch. Change only the angle, expression or action intensity.
+制作音效图标时，同一批次须表现同一个声音事件。仅改变角度、表情或动作强度。
 
-Use only authorized visual references. Do not submit private images or names to public searches. Keep distinguishing shapes and colors consistent across the three alternatives.
+仅使用已获授权的视觉参考。不得将私人图片或姓名提交给公开搜索服务。三套方案中的识别性形状与颜色应保持一致。
 
-## Generation and Delivery
+## 生成与交付
 
-Use the composition instructions at the end for every output.
+每份输出均须遵循文末的合成说明。
 
-After the third answer:
+用户回答第三个问题后，按以下步骤操作。
 
-1. Generate three independent square source PNGs as the base batch. Each call creates exactly one image with exactly one avatar; never use a contact sheet, grid, collage, or multi-panel source image.
-2. Prefer generating on a **transparent background** (`background: transparent`) and running `scripts/compose_on_gradient.js` with the selected mode (`sfx`, `bust` or `object`) to center and composite onto the exact bundled `assets/avatar-bg-gradient.png` at `256 x 256` (`hasAlpha: no`). If the active generator cannot output transparency, pass `assets/avatar-bg-gradient.png` as the exact backdrop reference and enforce the gradient and the selected layout rules strictly in the prompt, then resize to `256 x 256` and visually verify.
-3. When targeted refinement is needed, generate the repair image as a new file; keep the original file and do not overwrite, delete, or describe it as discarded.
-4. Deliver the full generated set immediately: the three base PNGs plus any later refinement PNGs created in the same request. Group files by batch and make it clear that the user may use any image directly. Do not force the user through a separate choice step.
+1. 生成三张独立的方形 PNG 源图作为基础批次。每次调用只生成一张图片，每张图片只含一个头像。禁止使用缩略图总览、网格、拼贴图或多面板源图。
+2. 优先使用**透明背景**（`background: transparent`）生成，再运行 `scripts/compose_on_gradient.js`，按选定模式（`sfx`、`bust` 或 `object`）将主体居中合成到随附的原始 `assets/avatar-bg-gradient.png` 上，输出 `256 x 256` 的成品（`hasAlpha: no`）。如果当前生图工具无法输出透明图，将 `assets/avatar-bg-gradient.png` 作为需精确匹配的背景参考，在提示词中严格规定渐变和所选布局规则，再调整至 `256 x 256` 并目视核验。
+3. 需要局部精修时，将修正图生成为新文件。保留原文件，不得覆盖、删除或称其已被弃用。
+4. 立即交付本次生成的全套图片，包括三张基础 PNG 和同一请求中后续生成的所有精修 PNG。按批次整理文件，并明确告知用户任何一张均可直接使用。不得强制用户另行选择。
 
-For later revisions, preserve all parts of the prior character lock and locked house art style unless the user explicitly changes them. Generate another complete set of three files; do not restart the three-question wizard unless the user asks for a new avatar concept.
+后续修改时，除非用户明确要求变更，否则保留此前确定的全部角色设定和统一画风。重新生成完整的一套，共三个文件。只有用户要求新的头像概念时，才重新启动三问引导流程。
 
-## Rights and Privacy
+## 权利与隐私
 
-Use only reference images the user supplies or is authorized to use. Treat a reference image as an input for the current request; do not copy it into the skill or reuse it in later work without an explicit user request. Do not infer sensitive personal traits from portraits.
+仅使用用户提供或有权使用的参考图。参考图仅作为当前请求的输入。未经用户明确要求，不得将其复制到技能中或在后续工作中复用。不得从人像推断敏感的个人特征。
 
-## Local composition
+## 本地合成
 
-Ask the image generator for one centered, transparent PNG per call. Keep temporary sources outside the skill. Use a new output path per result. On macOS set SOURCE_PNG and FINAL_PNG to absolute input and output paths outside the skill folder. Run from the skill directory.
+每次调用生图工具时，要求只生成一张主体居中的透明 PNG。临时源文件存放在技能目录之外。每个结果都使用新的输出路径。在 macOS 上，将 SOURCE_PNG 和 FINAL_PNG 分别设为技能目录之外的输入和输出文件绝对路径。在技能目录中运行下列命令。
 
 ```sh
 osascript -l JavaScript scripts/compose_on_gradient.js "$SOURCE_PNG" "$FINAL_PNG" bust "$PWD/assets/avatar-bg-gradient.png"
 ```
 
-Use `bust` for a bottom-aligned portrait, `object` for a standalone object with a maximum extent of 78%, or `sfx` for a sound with its whole silhouette inside a circle of radius 120 px. Outside macOS use an equivalent compositor with those dimensions. For opaque-only generators, supply the included background as a reference and explicitly check the result for deviations. Never label an approximate background an exact match.
+底部对齐的半身人像用 `bust`，独立物品的最大跨度不得超过画布的 78%，使用 `object` 模式，声音图形用 `sfx`，其完整轮廓须位于半径 120 px 的圆内。在 macOS 以外的平台上，使用等效的合成工具并沿用这些尺寸。若生图工具只能输出不透明图像，提供随附的背景图作为参考，并明确检查结果是否有偏差。不得将近似背景称为精确匹配。
 
-Check each square PNG is 256 × 256 with no alpha channel. Inspect previews at 52 and 76 px using a temporary circular mask. Verify the subject, margins and color consistency. Deliver the three square files without the mask. Keep reference material and identifying names out of output filenames.
+检查每张方形 PNG 的尺寸均为 256 × 256 且不含 alpha 通道。用临时圆形蒙版分别在 52 和 76 px 下查看预览，核对主体、边距和颜色一致性。交付三张不带蒙版的方形图片。输出文件名不得包含参考素材信息或可识别身份的名称。

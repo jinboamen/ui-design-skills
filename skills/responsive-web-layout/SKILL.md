@@ -3,66 +3,66 @@ name: responsive-web-layout
 description: "把文档转成桌面与移动两套网页，复用组件、绑定变量并检查响应式布局。"
 ---
 
-# Responsive website design
+# 响应式网站设计
 
-Create desktop and mobile pages by default. Use the design file specified by the user for components and variables. For a new library, use the suggested roles below.
+默认同时创建桌面端和移动端页面。组件和变量取自用户指定的设计文件。新建组件库时，按下文建议划分用途。
 
-Read [references/design-system.md](references/design-system.md) before editing Figma. Its token and component rules are mandatory.
+编辑 Figma 前，先阅读 [references/design-system.md](references/design-system.md)。其中关于设计令牌和组件的规则必须遵守。
 
-## Required workflow
+## 必经工作流程
 
-1. Read the input document. Extract page goal, target audience, information hierarchy, sections, CTAs, data/tables, and image needs. Treat it as the sole authority for visible copy.
-2. Use the available design tools and the connected file. Inspect existing variables, components, and relevant page examples before creating nodes.
-3. Reuse matching instances and select the needed states. Preserve overrides. Create a reusable component for repeated patterns when a suitable component is unavailable.
-4. Create the PC page at 1440px and the mobile page at 375px, unless the user explicitly requests only one. Apply the responsive rules in the reference.
-5. Bind colors, spacing, radius and opacity to the target library. When starting a new file, define local semantic variables. Report gaps before changing a shared library.
-6. Generate images where content benefits from a visual and suitable user-provided imagery is unavailable. Before each image-generation call, load the `imagegen` skill. Use `image_gen` to create a polished, content-specific image; then upload it to Figma and apply it as an image fill. Do not use generic placeholders, stock-looking imagery, or text baked into images.
-7. Build the page with auto layout, bind variables and components, then run the two-pass completion review below. Do not hand off until both passes are complete and every discovered issue is fixed.
+1. 阅读输入文档，提取页面目标、目标受众、信息层级、各模块、行动号召（CTA）、数据或表格以及图片需求。页面可见文案以该文档为唯一依据。
+2. 使用可用的设计工具和已连接的文件。创建节点前，先检查已有的变量、组件和相关页面示例。
+3. 复用匹配的实例并选择所需状态。保留实例上的覆盖设置。若没有合适的组件，将重复出现的结构做成可复用组件。
+4. 除非用户明确只要其中一版，否则创建宽度为 1440px 的 PC 页面和宽度为 375px 的移动端页面。遵循参考文档中的响应式规则。
+5. 将颜色、间距、圆角半径和不透明度绑定到目标库。新建文件时定义本地语义变量。修改共享库前，先报告缺少的内容。
+6. 当配图有助于传达内容且用户未提供合适图片时，生成配图。每次调用生图工具前，先加载 `imagegen` 技能。用 `image_gen` 创建精致、贴合具体内容的图片，再上传到 Figma 并用作图片填充。不得使用通用占位图或看起来像图库素材的图片，也不得把文字直接做进图片。
+7. 用自动布局搭建页面，绑定变量和组件，再按下文要求完成两轮检查。两轮检查全部完成且发现的问题全部修复后，方可交付。
 
-## Non-negotiable construction rules
+## 必须遵守的搭建规则
 
-- **Copy fidelity is mandatory.** Use only visible text explicitly supplied in the current source document or existing reused component instances. Do not invent example product names, categories, headings, descriptions, search placeholders, benefits, sidebar links, CTA wording, or card data to make a layout look complete. When the document specifies a data field but does not supply values, preserve the field as an empty/dynamic layout slot or use the exact field name from the document; ask the user for values before inserting real copy. Do not infer copy from an image, brand, or general product knowledge.
-- Use auto layout for every structural container: page sections, containers, cards, card groups, forms, navigation, and button content rows. Only decorative backgrounds, isolated icons, and art-directed image layers may use absolute positioning.
-- In auto layout, structural containers **must use `FILL` width by default**: sections, content columns, card bodies, input controls, lists, card grids, and mobile content. `HUG` is permitted only for text layers and content-sized controls such as buttons, tags, and icon groups. `FIXED` is permitted only for logos, icons, images, fixed-ratio artwork, and intentionally fixed columns. Do not leave a structural container on `HUG` merely because it visually happens to fit.
-- Apply the same Fill-first principle to text layers that carry page content: headings, descriptions, article intros, body copy, card titles, card descriptions, and side-card copy must be **Fill container** inside their auto-layout parent and use auto-height. `HUG` text is allowed only for short button labels, tag labels, navigation labels, pagination labels, and icon-adjacent microcopy.
-- Prefer `HUG` height for content containers. Do not fix text-container heights.
-- Use Inter or a sans-serif fallback covering the required glyphs. Use `{unit: 'AUTO'}` line height for every new text layer.
-- Use only even font sizes, with a minimum of 10px. Use the type scale in the reference rather than creating one-off sizes.
-- Preserve reading order when changing PC multi-column content into mobile single-column stacks.
+- **文案必须忠于原文。** 仅使用当前源文档或已复用的现有组件实例中明确提供的可见文字。不得为了让布局看起来完整而虚构示例产品名、分类、标题、说明、搜索占位文字、卖点、侧栏链接、CTA 文案或卡片数据。文档只指定数据字段而未提供值时，保留空白或动态布局槽位，或逐字使用文档中的字段名。填入实际文案前，先向用户询问字段值。不得根据图片、品牌或一般产品知识推断文案。
+- 所有结构性容器均使用自动布局，包括页面模块、容器、卡片、卡片组、表单、导航和按钮内容行。仅装饰性背景、独立图标及需要特定艺术构图的图片图层可使用绝对定位。
+- 在自动布局中，结构性容器的宽度**默认必须设为 `FILL`**，包括模块、内容列、卡片主体、输入控件、列表、卡片网格和移动端内容。仅文本图层和尺寸随内容变化的控件（如按钮、标签和图标组）允许使用 `HUG`。仅标志、图标、图片、固定比例的美术素材及有意固定的列允许使用 `FIXED`。不得仅因视觉上恰好放得下，就将结构性容器的宽度保留为 `HUG`。
+- 承载页面内容的文本图层也遵循优先填充原则。标题、说明、文章导语、正文、卡片标题、卡片说明和侧栏卡片文案在自动布局父容器中必须设为 **Fill container**，高度自动调整。只有简短的按钮文字、标签文字、导航文字、分页文字和图标旁的短文案可使用 `HUG` 宽度。
+- 内容容器的高度优先使用 `HUG`。不得固定文本容器的高度。
+- 使用 Inter，或能覆盖所需字形的备用无衬线字体。每个新文本图层的行高均设为 `{unit: 'AUTO'}`。
+- 字号仅用偶数，最小为 10px。沿用参考文档中的字号体系，不单独设置临时字号。
+- 将 PC 多列内容改为移动端单列堆叠时，保留阅读顺序。
 
-## Mandatory two-pass completion review
+## 交付前必须完成的两轮检查
 
-After the final section is built, complete both passes in this order. Take full-page screenshots and section screenshots for PC and mobile; inspect the actual rendered bounds, not only layer metadata. Fix issues and repeat the affected pass until it passes.
+最后一个模块搭建完成后，按顺序完成以下两轮检查。分别截取 PC 和移动端的整页截图和模块截图，检查实际渲染边界，不能只看图层元数据。修复问题后，重复受影响的检查，直至通过。
 
-### Pass 1 — design-system compliance
+### 第 1 轮 — 检查设计系统规范
 
-- PC wrappers are exactly 1440px and mobile wrappers exactly 375px. Full-bleed surfaces (header, hero background, section background, footer, CTA band) use `FILL` and span the complete artboard width.
-- Each horizontal content band has exactly one page-gutter owner: its outermost content-layout frame. On PC it owns the 120px left/right relationship; on mobile it owns the 16px relationship. Never repeat those page gutters in a child frame. The page root itself remains unpadded when it also contains full-bleed Header/Footer.
-- Use a desktop content pattern as the reference: full-width outer layout → one gutter owner → internal Article / Navigation / card groups with 0 page-gutter padding. Never allow a section, inner container, or column to use `HUG` width when it contains `FILL` children. Explicitly verify the whole sizing chain: 1440px content layout (`FILL`) → 1200px usable area (one 120px gutter per side) → fixed side module(s) + tokenized gap + one remaining `FILL` content column. Confirm the children sum to exactly 1200px. For example, a 296px sidebar plus a 64px gap leaves an 840px article column; the article must never independently expand to 1440px.
-- Every standard mobile inner-content container is 343px wide and centered (16px page padding). No visible child may overflow its artboard.
-- In each repeated sibling group, same-type modules share the same width, height policy, image ratio, padding, radius, CTA placement, and baseline alignment. This includes cards in a grid, sidebar modules, tabs, inputs, and buttons in the same group.
-- Verify every structural group uses auto layout; sections and columns use `FILL` width where possible; text uses the selected font with Auto line height, even size, and a minimum of 10px; colors, spacing, radii, and opacity use existing variables; reusable components remain instances. Inspect the selected node *and its full parent/child sizing chain* in metadata; a screenshot alone is not sufficient.
-- Explicitly audit every auto-layout frame's width mode before handoff. For each structural frame, the Figma inspector must show **“Fill container”**; any frame showing **“Hug contents / 适应”** is a failure unless it is a text layer or content-sized control listed above.
-- Run a mandatory text-clipping audit before handoff: take full-page and section screenshots at readable scale; inspect every long text layer (heading, description, body, card copy, CTA card copy) for ellipsis, cut-off glyphs, hidden lines, overflow, and collision. In metadata, flag any long text that remains `Hug contents`, exceeds its parent width, or sits in a clipping parent without enough height. Fix by switching it to Fill container plus auto-height, then re-check. A design with any unreviewed text crop cannot be handed off.
-- Run a mandatory copy-source audit before handoff: enumerate all non-component visible text on each new screen and match each string to the source document. Remove every unmatched string. If a required content value is missing from the source, stop at a dynamic/empty slot and request the value rather than fabricating a realistic example.
+- PC 外层容器宽度恰为 1440px，移动端外层容器宽度恰为 375px。通栏区域（页头、首屏主视觉背景、模块背景、页脚、CTA 横幅）均使用 `FILL`，横跨整个画板宽度。
+- 每个横向内容区只能由最外层的内容布局框架设置页面边距。PC 端由该框架设置左右各 120px 的边距，移动端则为各 16px。子框架绝不能重复添加这些页面边距。若页面根节点还包含通栏页头和页脚（Header/Footer），根节点本身不设内边距。
+- 以桌面端的内容布局为例，全宽外层布局 → 唯一设置页面边距的容器 → 内层文章（Article）、导航（Navigation）或卡片组，页面边距为 0。不得为含有填充子项的模块、内层容器或列设置 `HUG` 宽度（子项为 `FILL`）。必须逐层核实完整的尺寸关系，从 1440px 的内容布局（`FILL`）到 1200px 的可用区域（每侧各留一次 120px 边距），再到固定侧栏模块、由设计令牌定义的间距和一个占满剩余空间的 `FILL` 内容列。确认各子项与间距合计恰为 1200px。例如，296px 的侧栏加上 64px 的间距后，文章列应为 840px，绝不能自行扩展到 1440px。
+- 每个标准移动端内层内容容器宽度为 343px，居中放置（页面内边距为 16px）。任何可见子项都不得超出所属画板。
+- 每组重复的同级元素中，同类模块的宽度、高度策略、图片比例、内边距、圆角半径、CTA 位置及基线对齐方式须一致。检查范围包括网格中的卡片、侧栏模块、选项卡，以及同组的输入框和按钮。
+- 确认每个结构组都使用自动布局，模块与列尽可能使用 `FILL` 宽度，文字采用选定字体、自动行高（Auto）和不小于 10px 的偶数字号，颜色、间距、圆角半径与不透明度使用已有变量，可复用组件仍为实例。须在元数据中检查所选节点*及其完整的父子层级尺寸关系*，仅看截图不够。
+- 交付前必须逐一核查每个自动布局框架的宽度模式。每个结构性框架在 Figma 检查面板中必须显示 **“Fill container”**。凡显示 **“Hug contents / 适应”** 的框架均判定为不合格，只有上文列出的文本图层或尺寸随内容变化的控件例外。
+- 交付前必须检查文字截断情况。以文字可读的比例截取整页和模块截图，逐一检查长文本图层（标题、说明、正文、卡片文案及 CTA 卡片文案），查看是否有省略号、字形截断、行被隐藏、溢出或碰撞。在元数据中标出仍设为 `Hug contents`、宽于父容器，或位于高度不足且启用了裁切的父容器中的长文本。改为 Fill container 并启用自动高度，再次检查。只要还有未经核查的文字裁切，就不得交付。
+- 交付前必须核查文案来源。逐屏列出每个新界面上所有不属于组件的可见文字，与源文档逐条匹配。移除每一条无法匹配的文字。若源文档缺少必填内容值，保留动态或空白槽位并向用户索取该值，不得编造看似真实的示例。
 
-### Pass 2 — senior UI designer visual review
+### 第 2 轮 — 资深 UI 设计师视觉审查
 
-Review the result as a critical senior web/UI designer, at full page and section level. Check hierarchy, rhythm, balance, contrast, whitespace, alignment, consistency, truncation, clipping, accidental gaps, image crop quality, CTA emphasis, and whether the desktop-to-mobile transformation still feels intentional.
+以资深网页和 UI 设计师的专业标准，严格检查整页及各模块。检查层级、节奏、平衡、对比、留白、对齐、一致性、截断、裁切、意外间隙、图片裁切质量和 CTA 是否突出，并判断从桌面端到移动端的布局转换是否仍体现明确的设计意图。
 
-For every issue, apply a targeted Figma fix and re-screenshot. The final handoff must explicitly state that the compliance pass and visual review passed, or list any unresolved user decision.
+针对每个问题在 Figma 中逐项修正并重新截图。最终交付时，须明确说明规范检查与视觉审查均已通过，或列出尚需用户决定的事项。
 
-## Image direction
+## 配图方向
 
-Write image prompts from the corresponding section purpose. Produce refined editorial-quality 3D, abstract, or technical illustrations that support the message. Keep the image free of UI text, tiny labels, watermarks, and invented brand logos. Use the palette and lighting of the target page. Keep one clear visual subject and leave space around text.
+根据对应模块的目的编写生图提示词。制作精致、达到出版品质的 3D 插画、抽象插画或技术插画，用于传达内容。图片中不得出现 UI 文字、微小标签、水印或虚构的品牌标志。配色和光照应与目标页面一致。只保留一个明确的视觉主体，并在文字周围留白。
 
-For every generated image, specify:
+为每张生成的图片明确以下要求。
 
-- Subject and intended section
-- Composition and crop ratio for its Figma frame
-- Lighting and palette based on the supplied brief
-- Explicit exclusion of readable text, logos, watermarks, dashboards, and irrelevant objects
+- 主体及预定使用的模块
+- 适配其 Figma 框架的构图与裁切比例
+- 依据所给需求确定的光照与配色
+- 明确排除可读文字、标志、水印、仪表盘和无关物品
 
-## Final handoff
+## 最终交付
 
-Report the Figma link, pages/frames created, reused components, generated image count, and any user decision still needed. Do not claim completion until both PC and mobile versions have been visually checked.
+提供 Figma 链接，列出创建的页面和画板、复用的组件、生成的图片数量以及仍需用户决定的事项。PC 和移动端两个版本均完成视觉检查后，才可宣称完成。
