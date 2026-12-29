@@ -1,0 +1,6 @@
+interface:
+  display_name: "双风格工具图标"
+  short_description: "为同一个工具制作三套图标方案，输出三个可编辑 SVG 和六个 PNG 文件。"
+  default_prompt: "使用 $dual-style-tool-icons 给计时器做三套图标，交付两种风格。"
+policy:
+  allow_implicit_invocation: true

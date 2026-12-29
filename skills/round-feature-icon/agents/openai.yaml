@@ -1,0 +1,6 @@
+interface:
+  display_name: "圆形功能图标"
+  short_description: "根据关键词制作一枚 240×240 PNG 功能入口图标，使用固定圆形底图。"
+  default_prompt: "使用 $round-feature-icon 制作一个以书签为主题的功能入口图标。"
+policy:
+  allow_implicit_invocation: true

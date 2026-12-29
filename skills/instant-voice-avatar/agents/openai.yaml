@@ -1,0 +1,4 @@
+interface:
+  display_name: "快捷声音头像"
+  short_description: "根据一句话直接生成三张同风格声音头像或音效图标，跳过分轮问答。"
+  default_prompt: "使用 $instant-voice-avatar 直接做三张戴耳机的橘猫头像。"

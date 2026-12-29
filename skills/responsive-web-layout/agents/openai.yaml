@@ -1,0 +1,4 @@
+interface:
+  display_name: "响应式网页设计"
+  short_description: "把文档转成桌面与移动两套网页，复用组件、绑定变量并检查响应式布局。"
+  default_prompt: "使用 $responsive-web-layout 将这份说明文档转换为桌面端和手机端设计。"

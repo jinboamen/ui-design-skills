@@ -17,8 +17,16 @@ AI skills for **Figma-to-code**, **UI design**, and **campaign landing pages**, 
 | 把设计稿还原成前端，或排查还原偏差 | `figma-precision-delivery` | Figma 文件与节点、目标项目 → 页面实现、原生素材、交互和视觉验收结果 | [Figma 精准还原](skills/figma-precision-delivery/README.md) |
 | 从一张主视觉 KV 制作完整活动页 | `v1-activity-page` | KV 与活动配置 → 三套样张选一套、1920px 静态页面、分层 PNG、独立装饰和整页预览 | [V1 活动页制作](skills/v1-activity-page/README.md) |
 | 按现有后台制作单列、双列或混排活动素材 | `v2-activity-page` | KV 与后台规格 → 三套完整样张选一套、2× 独立素材、整页预览 | [V2 活动生成](skills/v2-activity-page/README.md) |
+| 设计深色桌面工具弹窗 | `desktop-tool-modal` | 功能和控件需求 → 可编辑弹窗、控件状态与滚动布局 | [桌面工具弹窗](skills/desktop-tool-modal/SKILL.md) |
+| 制作营销网站或对比页 | `landing-page-design-kit` | 文案或原型 → Figma 或 Pencil 桌面网页 | [营销网站排版](skills/landing-page-design-kit/SKILL.md) |
+| 将文档做成双端网页 | `responsive-web-layout` | 需求文档 → 桌面和手机两套布局，检查组件复用和文字适配 | [响应式网页设计](skills/responsive-web-layout/SKILL.md) |
+| 制作圆形功能入口图标 | `round-feature-icon` | 关键词 → 一张 240 × 240 PNG 图标 | [圆形功能图标](skills/round-feature-icon/SKILL.md) |
+| 为同一工具制作两种风格的图标 | `dual-style-tool-icons` | 功能描述 → 三套方案，共 3 个 SVG 和 6 个 PNG | [双风格工具图标](skills/dual-style-tool-icons/SKILL.md) |
+| 分步确定头像或音效图标 | `guided-voice-avatar` | 三轮问答 → 三张独立的 256 × 256 PNG | [问答式声音头像](skills/guided-voice-avatar/SKILL.md) |
+| 一句话生成头像或音效图标 | `instant-voice-avatar` | 简短描述 → 跳过问答，直接生成三张方图 | [快捷声音头像](skills/instant-voice-avatar/SKILL.md) |
+| 在手机上验收和复测界面 | `mobile-ui-review` | 设计稿与 Android 或 iOS 真机 → 本地验收记录，可按授权同步表格 | [移动端 UI 验收](skills/mobile-ui-review/SKILL.md) |
 
-四个技能均包含完整规则、专题参考文档和入口配置；设计还原与活动页技能另附适用的辅助脚本。
+本地使用时，复制所需技能的完整目录，保留其中的脚本、参考文档和素材。在线安装前请确认目标分支已经包含该技能。
 
 ## 一键安装
 
@@ -126,6 +134,9 @@ scripts/sync-global-rules.ps1，同步 Codex 全局 Figma 规范，
 | AI → Figma 设计 | 本轮需求与内容、搜索及看图能力、目标 Figma 读写/截图权限与对应操作技能；需生成位图时准备图片生成能力 |
 | Figma 还原 | 设计文件与精确节点的访问权限、必要的 Figma 读取和导出工具、目标前端项目、浏览器验收能力 |
 | 活动页制作 | 本次 KV 和业务配置、图片生成、网页搜索与图片查看、浏览器预览和截图能力 |
+| 功能图标 | 支持透明背景的生图工具。合成前按对应目录下的 `scripts/requirements.txt` 安装依赖 |
+| 声音头像 | 支持透明背景的生图工具。随附的合成脚本适用于 macOS，其他平台可按技能说明等效合成 |
+| 移动端验收 | 可操作和截图的真机及设计依据。同步表格还需要相应的工具和授权 |
 | Python 辅助脚本 | Python 3.10+、Pillow |
 
 ```sh
@@ -136,7 +147,7 @@ python -m pip install Pillow
 
 ## 仓库结构
 
-默认分支为 `skill`，集中提供四套完整技能，便于浏览、下载和安装工具发现：
+技能位于 `skills/` 下，每个目录以 `SKILL.md` 为入口。下方展示部分目录的内部结构。
 
 ```text
 README.md

@@ -1,0 +1,6 @@
+interface:
+  display_name: "问答式声音头像"
+  short_description: "通过三轮中文问答确定形象、参考和配色，生成三张声音头像或音效图标。"
+  default_prompt: "使用 $guided-voice-avatar 用三轮问答帮我设计一组声音头像。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,1287 @@
+{
+  "templates": [
+    {
+      "id": "color-01",
+      "product": "color",
+      "hashes": {
+        "png": "92aabf9c7318a68a2839cde37e0c9d0bdf4a658caec88d5b505d26af2c58e62c",
+        "svg": "0109d0f498c86ad59cf7b18fd47b6691882c1d249d0875084f1bc2d3d62d1e39"
+      },
+      "png": "assets/color/01.png",
+      "svg": "assets/color/01.svg"
+    },
+    {
+      "id": "color-02",
+      "product": "color",
+      "hashes": {
+        "png": "195ec1866d90a475bda6ca4a2b40249eb5d8d54ae7d89716568c69edf614fa35",
+        "svg": "8c1c7c5319910172c4dd665276ada29b59b0cd6c543dedd745a65496e6a9de81"
+      },
+      "png": "assets/color/02.png",
+      "svg": "assets/color/02.svg"
+    },
+    {
+      "id": "color-03",
+      "product": "color",
+      "hashes": {
+        "png": "2c28e0beeba9387a058fc0f45084090eda9cefc793c1f541e881df104a0cefd4",
+        "svg": "388c1ca1d1f8b8ecb99ad8513e410aa45074c3529b92bf5c5a9cf3800e48090b"
+      },
+      "png": "assets/color/03.png",
+      "svg": "assets/color/03.svg"
+    },
+    {
+      "id": "color-04",
+      "product": "color",
+      "hashes": {
+        "png": "63f7b1f43326fd47a21b3fc9b65db12005b295b24af2091e14c0f9484cdc4e62",
+        "svg": "e414d15d8ecbec236c64d6c496bdf41fdc331dfce80fb13cb515b9025c58500f"
+      },
+      "png": "assets/color/04.png",
+      "svg": "assets/color/04.svg"
+    },
+    {
+      "id": "color-05",
+      "product": "color",
+      "hashes": {
+        "png": "0c595c69f8fc19987db18af3bac2fbf537b1c1d6c32bcfcd7bafe5c987fb0143",
+        "svg": "b729855df5ba13a01b06b7cc2305191e7414b8fe9a204ea1bee6d26d4e32bd65"
+      },
+      "png": "assets/color/05.png",
+      "svg": "assets/color/05.svg"
+    },
+    {
+      "id": "color-06",
+      "product": "color",
+      "hashes": {
+        "png": "5ed2f8554b640b1f243c0397319354ecedc1e2d2761949f7d901f12188e53728",
+        "svg": "b6f81650ebf868dc95fad8f5e77cd241ea57effb48c611790cb38e058c130ff5"
+      },
+      "png": "assets/color/06.png",
+      "svg": "assets/color/06.svg"
+    },
+    {
+      "id": "color-07",
+      "product": "color",
+      "hashes": {
+        "png": "7bfa34eee0ce9db3a873c46a4a8dd1b77576cc327f8d30d38fec6a81e63144bd",
+        "svg": "6b0dffb6c2f0f0a4698755bde8cf968f960d046a2564e355892636fde2ad5405"
+      },
+      "png": "assets/color/07.png",
+      "svg": "assets/color/07.svg"
+    },
+    {
+      "id": "color-08",
+      "product": "color",
+      "hashes": {
+        "png": "f6eb6b7c57a656fd69f2cef5497f08d5d2bd301de08d6abd9816492e7f5812e4",
+        "svg": "3876f36e583f5043e3ee9a637e52b6132a62d435f0b0bf0246f59b75b221d245"
+      },
+      "png": "assets/color/08.png",
+      "svg": "assets/color/08.svg"
+    },
+    {
+      "id": "color-09",
+      "product": "color",
+      "hashes": {
+        "png": "a5f5b177ede3df861a865c902ec3c1a8a69a2f957b55ec825d851be826a1334b",
+        "svg": "d744be78dbb81bb9bec713dabdf73394ac45fe6cf721680452e327480473407f"
+      },
+      "png": "assets/color/09.png",
+      "svg": "assets/color/09.svg"
+    },
+    {
+      "id": "color-10",
+      "product": "color",
+      "hashes": {
+        "png": "b3a4b487ce85f66bfc7af9fc7aea9a0f9271ac4b6a29a4ad86c0d2792ceb96be",
+        "svg": "af6e8bae8c8a4ba578611dc44aa6b59d5a3d7f47f199f35bd68ef21cc265159f"
+      },
+      "png": "assets/color/10.png",
+      "svg": "assets/color/10.svg"
+    },
+    {
+      "id": "color-11",
+      "product": "color",
+      "hashes": {
+        "png": "ca1a5caf7b48c29cc90ecddbcfc26bd6c9d2773967e62155cd6eed78f9c76df6",
+        "svg": "0dddda4cd7e9be12568b8bb4fdbc556b4e93dbec31d267851eb63b69b459906d"
+      },
+      "png": "assets/color/11.png",
+      "svg": "assets/color/11.svg"
+    },
+    {
+      "id": "color-12",
+      "product": "color",
+      "hashes": {
+        "png": "a79e913d2a4a316231646ca6ee34ba9cd723cb93ff7736a5cd0259b2890444bd",
+        "svg": "511fe8ff218ad34c64232dd873c076226a036f2670e122eaf6dd6c8bbc1df3ec"
+      },
+      "png": "assets/color/12.png",
+      "svg": "assets/color/12.svg"
+    },
+    {
+      "id": "color-13",
+      "product": "color",
+      "hashes": {
+        "png": "1135b86e19eede4f81cd678099cf9bb9efaa4745297f4dd33f00c708c1ab10b3",
+        "svg": "f640bf99b42a70add7f46d9e3e855a88343d500fe8b3040589422776ceab70fd"
+      },
+      "png": "assets/color/13.png",
+      "svg": "assets/color/13.svg"
+    },
+    {
+      "id": "color-14",
+      "product": "color",
+      "hashes": {
+        "png": "09bff955f313331cf88c02aecc8059a7b6df427a199829454d4bace31c528b3d",
+        "svg": "71af7be1e1aed409cca1c30d4a32cff0fcfab94ac4a6d2c8c1ee9e390479dfeb"
+      },
+      "png": "assets/color/14.png",
+      "svg": "assets/color/14.svg"
+    },
+    {
+      "id": "color-15",
+      "product": "color",
+      "hashes": {
+        "png": "227279966dda99a25be832c54be80251db977450fc1450d04837a960fccd762a",
+        "svg": "53276a3fa287f7391c9ad22c999a4415a6858108b73e88fcf1ec20e6520f353d"
+      },
+      "png": "assets/color/15.png",
+      "svg": "assets/color/15.svg"
+    },
+    {
+      "id": "color-16",
+      "product": "color",
+      "hashes": {
+        "png": "b0308a7f2947eae48d1e85369bad062fe2d7f5c6533526dd8dc833242a9a082c",
+        "svg": "ef1d45c000682e6d5b1da6ce47fb8d274f10e4a8ddd6807d668aa847ba32b3bf"
+      },
+      "png": "assets/color/16.png",
+      "svg": "assets/color/16.svg"
+    },
+    {
+      "id": "color-17",
+      "product": "color",
+      "hashes": {
+        "png": "9fb73d841238044846f7e19d004bbad6ee003edccd1b4be4b0237ae96e5d4ec2",
+        "svg": "87c25e455ff4cd50eef66ae51897b03eca3a0699da4d8d97c3a3723a9fd14c09"
+      },
+      "png": "assets/color/17.png",
+      "svg": "assets/color/17.svg"
+    },
+    {
+      "id": "color-18",
+      "product": "color",
+      "hashes": {
+        "png": "6c7a971396a029f9ac0514e9bd41dfc22fc129942eb89dabf18aa1ebcf43a605",
+        "svg": "16a52b02c10e087d1eeaf68f55a3432096904b99150b3cab6c1a157cc98f775d"
+      },
+      "png": "assets/color/18.png",
+      "svg": "assets/color/18.svg"
+    },
+    {
+      "id": "color-19",
+      "product": "color",
+      "hashes": {
+        "png": "0b52b804669035165c5af2f2f865a7013b4ef51852534956204ea3be2436de1b",
+        "svg": "7703e53dd7772b071a9535908d5a4dbeb2f66af53baa8fa73f17a1c2ebac85d4"
+      },
+      "png": "assets/color/19.png",
+      "svg": "assets/color/19.svg"
+    },
+    {
+      "id": "color-20",
+      "product": "color",
+      "hashes": {
+        "png": "71b51066e42238fed04b9ac46602bdbc8d3c5d8346239a5c27e02df7b54030df",
+        "svg": "48671439c479779d6f836a6460efddc4ab67dd206686fe23557c914af369696a"
+      },
+      "png": "assets/color/20.png",
+      "svg": "assets/color/20.svg"
+    },
+    {
+      "id": "color-21",
+      "product": "color",
+      "hashes": {
+        "png": "9d408ad974cde7170d61bd622cf6ff4594a3a37734c0e1f99af7aaf44cd8e623",
+        "svg": "ce1b1b84f27260ada754f57cb949aa297732467e6699950c668e78c1f5bc0aef"
+      },
+      "png": "assets/color/21.png",
+      "svg": "assets/color/21.svg"
+    },
+    {
+      "id": "color-22",
+      "product": "color",
+      "hashes": {
+        "png": "5b442422700eefdf8a4ba9de439b4cb607c7c0b6b5a8dccb268a8390701fecc8",
+        "svg": "a5fb80ab2483eb4b512b940111a3142d566de14e9b89c37003e69fb9ecea5675"
+      },
+      "png": "assets/color/22.png",
+      "svg": "assets/color/22.svg"
+    },
+    {
+      "id": "color-23",
+      "product": "color",
+      "hashes": {
+        "png": "b154dca82f40cef0bc6fbe82dc854d550b53646e793c8b55b5167795e42fd872",
+        "svg": "fc1fcf9e0b6aaf7fbcb091eed47c5dc42678557f33cd2c6056baa88ac6a7f57c"
+      },
+      "png": "assets/color/23.png",
+      "svg": "assets/color/23.svg"
+    },
+    {
+      "id": "color-24",
+      "product": "color",
+      "hashes": {
+        "png": "d36e608ef93bb94ca97485058d9a7810ffa26d5fc3ca512b67bd3ae750a696f0",
+        "svg": "236a3300774e757078b1cc2a6ad64351be0a91cb0329762c65b47ef3ab1c96d4"
+      },
+      "png": "assets/color/24.png",
+      "svg": "assets/color/24.svg"
+    },
+    {
+      "id": "frost-01",
+      "product": "frost",
+      "hashes": {
+        "png": "be33b44decfc0632457c4342b82045489f8504cc6fd75d5fdba89b99bfc34e00"
+      },
+      "png": "assets/frost/01.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-02",
+      "product": "frost",
+      "hashes": {
+        "png": "49a8a6ce2073ce4e126099b1bba0ae2b6b864db1963a67293130e6682744093f"
+      },
+      "png": "assets/frost/02.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-03",
+      "product": "frost",
+      "hashes": {
+        "png": "5b14a67219fcc4425b021a68c6e8b4fda9db4fb38121baf2184752b78d72613e"
+      },
+      "png": "assets/frost/03.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-04",
+      "product": "frost",
+      "hashes": {
+        "png": "d1097508a846eceeac52eaf80479480c98ab898b0f735e42f800b325d05562de"
+      },
+      "png": "assets/frost/04.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-05",
+      "product": "frost",
+      "hashes": {
+        "png": "5e7bb6032f6e07e1a9dbbe96c2d9c950ca392198c7d35dcecba592aa9edafb1e"
+      },
+      "png": "assets/frost/05.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-06",
+      "product": "frost",
+      "hashes": {
+        "png": "6a1e3a4365802028eb4cf11b0d3020d51a2c6f507c98db0d7edccb2e25b345a6"
+      },
+      "png": "assets/frost/06.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-07",
+      "product": "frost",
+      "hashes": {
+        "png": "1e00677d082f950bbc9752c097b785d17a527021363d8d05114d5e26743cc5ab"
+      },
+      "png": "assets/frost/07.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-08",
+      "product": "frost",
+      "hashes": {
+        "png": "51e04883d0ebe78eafe0370d18b0d197207edf534dedff20ee081244108c2f0d"
+      },
+      "png": "assets/frost/08.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-09",
+      "product": "frost",
+      "hashes": {
+        "png": "6917b86a092e12ed67b8305e1d5258ce11b2decc872b1a60f3fb98f18e131d12"
+      },
+      "png": "assets/frost/09.png",
+      "foreground": {
+        "strokeWeight": 0.45,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.84,
+                  "g": 0.94,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "strokes": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "gradientTransform": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "gradientStops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.45
+                }
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.22
+            },
+            "radius": 1,
+            "offset": {
+              "x": 0,
+              "y": 0.6
+            }
+          },
+          {
+            "type": "DROP_SHADOW",
+            "color": {
+              "r": 0.06,
+              "g": 0.1,
+              "b": 0.25,
+              "a": 0.19
+            },
+            "radius": 3.2,
+            "offset": {
+              "x": 0,
+              "y": 1.6
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "expectedCounts": {
+    "color": 24,
+    "frost": 9
+  },
+  "bundledCounts": {
+    "color": 24,
+    "frost": 9
+  }
+}

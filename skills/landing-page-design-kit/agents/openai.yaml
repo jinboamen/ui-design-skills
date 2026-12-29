@@ -1,0 +1,4 @@
+interface:
+  display_name: "营销网站排版"
+  short_description: "根据需求和原型在 Figma 或 Pencil 中制作营销网站、专题页和对比页。"
+  default_prompt: "使用 $landing-page-design-kit 用提供的文案排一个含功能对比和常见问题的网页。"

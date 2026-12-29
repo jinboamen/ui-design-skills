@@ -1,0 +1,4 @@
+interface:
+  display_name: "桌面工具弹窗"
+  short_description: "设计深色桌面工具弹窗，在 Figma 中组织标题、配置项、操作区及不同控件状态。"
+  default_prompt: "使用 $desktop-tool-modal 设计一个包含两个开关和一个保存按钮的桌面设置弹窗。"

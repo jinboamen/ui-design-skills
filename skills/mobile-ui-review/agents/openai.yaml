@@ -1,0 +1,6 @@
+interface:
+  display_name: "移动端 UI 验收"
+  short_description: "对照设计稿检查 Android 和 iOS 真机，记录问题、复测并按需同步验收表。"
+  default_prompt: "使用 $mobile-ui-review 对照设计稿验收已连接的手机，仅生成本地报告。"
+policy:
+  allow_implicit_invocation: true
