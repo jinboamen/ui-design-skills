@@ -108,7 +108,7 @@ function render(restore=false) {
   current = catalog.skills.find(s=>route==='#/skill/'+s.slug)
   navigation(guide)
   document.title = listing?'UI Design Skills':(guide?'安装与使用指南':current?.title || '未找到 Skill')+' · UI Design Skills'
-  const back = '<a class="back" href="#/">'+icon('back')+'返回列表</a>'
+  const back = '<a class="back" href="/#/">'+icon('back')+'返回列表</a>'
   if (listing) stage.innerHTML = home(catalog,state)
   else if (guide) stage.innerHTML = back+$('#guide').innerHTML
   else if (current) {
@@ -117,7 +117,7 @@ function render(restore=false) {
   }
   else stage.innerHTML = back+'<div class="empty">未找到这个 Skill</div>'
   if (focusInside) {
-    const destination = listing && previousSkill && stage.querySelector(`a.target[href="#/skill/${previousSkill.slug}"]`)
+    const destination = listing && previousSkill && stage.querySelector(`a.target[href="/#/skill/${previousSkill.slug}"]`)
     const focus = destination || stage.querySelector('h1,h2,.back') || query
     if (focus.matches('h1,h2')) focus.tabIndex = -1
     focus.focus({preventScroll:true})
@@ -229,7 +229,7 @@ async function gate() {
   root.classList.add('ready')
   if (gated) return
   try {
-    loading ??= fetch('./catalog.json').then(response=>{
+    loading ??= fetch('/catalog.json').then(response=>{
       if (!response.ok) throw Error()
       return response.json()
     })

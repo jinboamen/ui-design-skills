@@ -1,6 +1,6 @@
 import {Marked} from 'marked'
 import {posix} from 'node:path'
-import {repo,sourcePaths} from './git.mjs'
+import {repo,repoName,sourcePaths} from './git.mjs'
 import {skillDocument} from './metadata.mjs'
 import {escape} from './public/views.js'
 
@@ -32,7 +32,7 @@ function destination(value,context,image=false) {
   if (!type || (image && type !== 'blob')) return null
   const encoded = path==='.' ? '' : path.split('/').map(encodeURIComponent).join('/')
   const url = image
-    ? `https://raw.githubusercontent.com/${repo.split('github.com/')[1]}/${origin.sha}/${encoded}`
+    ? `https://raw.githubusercontent.com/${repoName}/${origin.sha}/${encoded}`
     : `${repo}/${type}/${origin.sha}/${encoded}`
   return url + tail
 }
@@ -74,6 +74,10 @@ export function documents(item,files) {
     markdown,html:renderMarkdown(markdown,{filename,origin,paths})
   })
   const docs = {skill:make('SKILL.md',skillDocument(files).body)}
-  if (files.has('README.md')) docs.readme = make('README.md',files.get('README.md').data.toString('utf8'))
+  if (files.has('README.md')) {
+    // Update install examples and release links for the site only. ZIPs keep the Git blobs.
+    const readme = files.get('README.md').data.toString('utf8')
+    docs.readme = make('README.md',readme.replace(/\bjinboamen\/ui-design-skills(?![\w.-])/g,repoName))
+  }
   return docs
 }

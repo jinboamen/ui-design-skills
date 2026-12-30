@@ -7,7 +7,8 @@ function git(...args) {
   }).trimEnd()
 }
 
-export const repo = 'https://github.com/jinboamen/ui-design-skills'
+export const repoName = 'ui-design-skills/ui-design-skills.github.io'
+export const repo = 'https://github.com/'+repoName
 const pathIndexes = new Map()
 export function sourcePaths(sha) {
   if (!pathIndexes.has(sha)) {

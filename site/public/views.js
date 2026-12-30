@@ -32,7 +32,7 @@ const installButton = (s,label='复制安装指令') => `<button class="btn prim
 function card(s,categories) {
   const login = s.contributors[0]
   return `<article class="card">
-    <a class="target" href="#/skill/${s.slug}" aria-label="${escape(s.title)}">
+    <a class="target" href="/#/skill/${s.slug}" aria-label="${escape(s.title)}">
       ${cover(s,categories)}
       <div class="summary">
         <h3>${escape(s.title)}</h3>

@@ -1,4 +1,4 @@
-export const localAvatar = login => `./assets/avatars/${encodeURIComponent(login)}.png`
+export const localAvatar = login => `/assets/avatars/${encodeURIComponent(login)}.png`
 export const githubAvatar = login => `https://github.com/${encodeURIComponent(login)}.png?size=96`
 
 // Called only for failed avatar images. Never put initials under a loading image.

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {discover,readTree} from '../git.mjs'
+import {discover,readTree,repo,repoName} from '../git.mjs'
 import {metadata,skillDocument} from '../metadata.mjs'
 import {documents,renderMarkdown} from '../documents.mjs'
-import {cli,installation} from '../public/views.js'
+import {cli,installation,instruction} from '../public/views.js'
 
 test('every selected tree supplies the complete documents, natural brief and exact CLI command',()=>{
   for (const skill of discover(()=>{}).skills) {
@@ -11,12 +11,16 @@ test('every selected tree supplies the complete documents, natural brief and exa
     const docs = documents(skill,files)
     const source = files.get('SKILL.md').data.toString('utf8').replace(/^\uFEFF/,'')
     assert.equal(docs.skill.markdown,source.replace(/^---[^\S\r\n]*\r?\n[\s\S]*?\r?\n---[^\S\r\n]*(?:\r?\n|$)/,''),skill.slug)
-    assert.equal(docs.readme?.markdown,files.get('README.md')?.data.toString('utf8'),skill.slug)
+    const readme = files.get('README.md')?.data.toString('utf8')
+    assert.equal(docs.readme?.markdown,readme?.replace(/\bjinboamen\/ui-design-skills(?![\w.-])/g,repoName),skill.slug)
+    if (docs.readme) assert.doesNotMatch(docs.readme.html,/\bjinboamen\/ui-design-skills(?![\w.-])/)
     for (const doc of Object.values(docs)) assert.ok(doc.html.includes('<'),skill.slug)
     const {brief} = metadata(skill,files,()=>{})
     assert.equal(typeof brief,'string')
     assert.doesNotMatch(brief,/[\r\n]/)
     if (skill.source) {
+      assert.ok(skill.source.startsWith(repo+'/tree/'))
+      assert.ok(instruction(skill).includes(skill.source))
       const display = installation(skill,'cli').match(/<code>([\s\S]*?)<\/code>/)[1]
       assert.equal(display,cli(skill))
       assert.equal(display,`npx skills add ${skill.source} --skill ${skill.slug}`)
@@ -44,7 +48,7 @@ test('Markdown formats structure, escapes source HTML, and validates destination
   for (const tag of ['h1','ul','blockquote','table','code','pre','img']) assert.match(html,new RegExp('<'+tag+'\\b'))
   assert.ok(html.includes('&lt;aside&gt;') && !html.includes('<aside>'))
   for (const target of ['blob/abc123/README.md#read','tree/abc123/skills/demo/assets','blob/abc123/skills/demo/README.md#标题',
-    'raw.githubusercontent.com/jinboamen/ui-design-skills/abc123/skills/demo/assets/'+encodeURIComponent('示例 图.png')])
+    'raw.githubusercontent.com/ui-design-skills/ui-design-skills.github.io/abc123/skills/demo/assets/'+encodeURIComponent('示例 图.png')])
     assert.ok(html.includes(target),target)
   assert.doesNotMatch(html,/(?:href|src)="(?:javascript:|file:|[^"]*missing\.md)/)
   assert.ok(!html.includes('src="https://example.org'))

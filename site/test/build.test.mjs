@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parse} from 'yaml'
 import {PNG} from 'pngjs'
-import {selectWinner,safeFile,slugOK} from '../git.mjs'
+import {selectWinner,safeFile,slugOK,repo} from '../git.mjs'
 import {metadata,categories} from '../metadata.mjs'
 import {cover,pack,verify} from '../archive.mjs'
 import {home,detail,instruction,cli} from '../public/views.js'
@@ -53,10 +53,11 @@ test('bad YAML warns and falls back without evaluating scripts or rendering HTML
   assert.ok(warnings.length)
   assert.equal(fields.desc,'正文')
   const s={...fields,contributors:['alice','bob'],source:'https://github.com/owner/repo/tree/ref/example',
-    covers:{},slug:'example',files:['SKILL.md','<img>'],download:'./downloads/example.zip'}
+    covers:{},slug:'example',files:['SKILL.md','<img>'],download:'/downloads/example.zip'}
   const html=home({skills:[s],categories},{cat:0,login:'bob',query:''})+detail(s,categories)
   assert.ok(!html.includes('<script>')&&!html.includes('<img>'))
   assert.ok(html.includes('class="card"')&&html.includes('github.com/bob')&&html.includes('fallback'))
+  assert.ok(html.includes('href="/#/skill/example"')&&html.includes('href="/downloads/example.zip"'))
   assert.ok([cli(s),instruction(s)].every(text=>text.includes(s.source)))
 })
 
@@ -86,6 +87,15 @@ test('theme preview overrides shared, broken image warns and falls back',()=>{
   assert.equal(cover('example','dark',new Map([['preview.png',file('bad')]]),w=>warnings.push(w)),null)
   assert.equal(warnings.length,2)
   assert.ok(cover('v1-activity-page','dark',new Map(),assert.fail))
+})
+
+test('Pages entry links to the organization repository and root routes',()=>{
+  const html=readFileSync('site/public/index.html','utf8')
+  assert.equal(repo,'https://github.com/ui-design-skills/ui-design-skills.github.io')
+  assert.ok(html.includes(`id="github" href="${repo}"`))
+  assert.ok(html.split('<template id="guide">')[1].includes(`href="${repo}"`))
+  for (const path of ['/#/','/#/guide','/mark.svg','/site.css','/theme.css','/app.js'])
+    assert.ok(html.includes(`="${path}"`),path)
 })
 
 test('Pages workflow dispatch and branch coverage, no write access during build',()=>{

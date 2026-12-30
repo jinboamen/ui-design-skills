@@ -2,7 +2,7 @@
 
 面向设计师和前端开发者的 14 个 AI 技能。按要完成的工作选择技能，点击「详细说明」查看使用步骤和交付要求。
 
-[UI（8 个）](#ui) · [运营视觉（6 个）](#运营视觉) · [一键安装](#一键安装) · [直接下载 ZIP](#直接下载-zip) · [版本发布](https://github.com/jinboamen/ui-design-skills/releases)
+[UI（8 个）](#ui) · [运营视觉（6 个）](#运营视觉) · [一键安装](#一键安装) · [直接下载 ZIP](#直接下载-zip) · [版本发布](https://github.com/ui-design-skills/ui-design-skills.github.io/releases)
 
 ## 选择技能
 
@@ -37,19 +37,19 @@
 安装 Node.js 后，在终端运行以下命令，从 `main` 分支选择技能和目标客户端。
 
 ```sh
-npx skills add https://github.com/jinboamen/ui-design-skills/tree/main
+npx skills add https://github.com/ui-design-skills/ui-design-skills.github.io/tree/main
 ```
 
 只想安装一个技能时，把 `--skill` 后面的名称换成表格中对应的 `Skill`。以下命令安装「桌面弹窗」。
 
 ```sh
-npx skills add https://github.com/jinboamen/ui-design-skills/tree/main --skill desktop-tool-modal
+npx skills add https://github.com/ui-design-skills/ui-design-skills.github.io/tree/main --skill desktop-tool-modal
 ```
 
 只查看技能列表时，使用 `--list`。
 
 ```sh
-npx skills add https://github.com/jinboamen/ui-design-skills/tree/main --list
+npx skills add https://github.com/ui-design-skills/ui-design-skills.github.io/tree/main --list
 ```
 
 以上命令使用 [Skills CLI](https://github.com/vercel-labs/skills)。开始任务前，请先核对[所需工具和输入](#使用前准备)。
@@ -70,15 +70,15 @@ scripts/sync-global-rules.ps1，同步 Codex 全局 Figma 规范，
 
 ## 直接下载 ZIP
 
-[下载全部 14 个技能（main 分支 ZIP）](https://github.com/jinboamen/ui-design-skills/archive/refs/heads/main.zip)。解压后打开 `skills/`，把需要的**整个技能文件夹**复制到 AI 客户端的技能目录，保留其中的参考文档、脚本和素材。
+[下载全部 14 个技能（main 分支 ZIP）](https://github.com/ui-design-skills/ui-design-skills.github.io/archive/refs/heads/main.zip)。解压后打开 `skills/`，把需要的**整个技能文件夹**复制到 AI 客户端的技能目录，保留其中的参考文档、脚本和素材。
 
 如需固定版本，可单独下载以下发布包。它们可能早于 `main` 分支中的最新修改。
 
 | 技能 | 发布版本 | 下载 | 发布说明 |
 | --- | --- | --- | --- |
-| AI → Figma 设计交付 | v1.0.1 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/ai-figma-design-workflow-v1.0.1/ai-figma-design-workflow-v1.0.1.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/ai-figma-design-workflow-v1.0.1) |
-| Figma 精准还原交付 | v1.0.0 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/figma-precision-delivery-v1.0.0/figma-precision-delivery-v1.0.0.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/figma-precision-delivery-v1.0.0) |
-| V1 活动页制作 | v1.2.0 | [下载 ZIP](https://github.com/jinboamen/ui-design-skills/releases/download/v1-activity-page-v1.2.0/v1-activity-page-v1.2.0.zip) | [查看 Release](https://github.com/jinboamen/ui-design-skills/releases/tag/v1-activity-page-v1.2.0) |
+| AI → Figma 设计交付 | v1.0.1 | [下载 ZIP](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/download/ai-figma-design-workflow-v1.0.1/ai-figma-design-workflow-v1.0.1.zip) | [查看 Release](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/tag/ai-figma-design-workflow-v1.0.1) |
+| Figma 精准还原交付 | v1.0.0 | [下载 ZIP](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/download/figma-precision-delivery-v1.0.0/figma-precision-delivery-v1.0.0.zip) | [查看 Release](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/tag/figma-precision-delivery-v1.0.0) |
+| V1 活动页制作 | v1.2.0 | [下载 ZIP](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/download/v1-activity-page-v1.2.0/v1-activity-page-v1.2.0.zip) | [查看 Release](https://github.com/ui-design-skills/ui-design-skills.github.io/releases/tag/v1-activity-page-v1.2.0) |
 
 单独下载的发布包解压后，在版本文件夹内找到与技能同名的目录，整份复制。可用发布页的 `SHA256SUMS.txt` 核对下载包完整性。
 
@@ -164,7 +164,7 @@ AI → Figma 技能采用 MIT 许可，适用范围见该目录的 [LICENSE](ski
 
 ## 反馈与维护
 
-遇到问题可 [提交 Issue](https://github.com/jinboamen/ui-design-skills/issues)，说明使用的技能、客户端、预期结果与实际问题。请附上可公开的示例和截图。
+遇到问题可 [提交 Issue](https://github.com/ui-design-skills/ui-design-skills.github.io/issues)，说明使用的技能、客户端、预期结果与实际问题。请附上可公开的示例和截图。
 
 新增或更新技能时，请同步维护 `skills/` 下的文件和[技能索引](#选择技能)。发布新版本时，重新生成下载包并检查。
 

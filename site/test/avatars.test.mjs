@@ -65,15 +65,15 @@ test('damaged cache is retried, broken responses and unsafe paths never get publ
   assert.deepEqual(readFileSync(file(dir('new'),'repair')),png)
 })
 
-test('avatars use site-relative images and show initials only after the GitHub retry fails',()=>{
+test('avatars load from the site root and show initials only after the GitHub retry fails',()=>{
   for (const [login,initials] of [['new-dev','NE'],['jinboamen','JB'],['zzx2588','ZZ']]) {
     const html = avatar(login)
     assert.ok(!html.includes('>'+initials+'<'))
     assert.ok(html.includes('alt=""') && html.includes('data-login="'+login+'"'))
     const src = html.match(/src="([^"]+)"/)[1]
-    for (const base of ['https://example.org/','https://example.org/ui-design-skills/']) {
-      assert.equal(new URL(src,base+'#/skill/one').href,base+'assets/avatars/'+login+'.png')
-    }
+    assert.equal(src,'/assets/avatars/'+login+'.png')
+    assert.equal(new URL(src,'https://ui-design-skills.github.io/#/skill/one').href,
+      'https://ui-design-skills.github.io/assets/avatars/'+login+'.png')
     const wrapper = {textContent:''}
     const image = {dataset:{login},src,parentElement:wrapper}
     avatarFailed(image)
